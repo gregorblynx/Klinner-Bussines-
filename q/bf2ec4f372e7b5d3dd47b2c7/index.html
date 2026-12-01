@@ -22,7 +22,7 @@
 .bar{position:sticky;top:0;z-index:5;background:var(--navy);display:flex;justify-content:flex-end;gap:6px;padding:8px 14px}
 .bar button{border:1px solid #fff;background:transparent;color:#fff;border-radius:999px;padding:5px 14px;font-weight:600;cursor:pointer}
 .bar button.on{background:#fff;color:var(--navy)}
-main{max-width:860px;margin:18px auto;background:#fff;padding:26px 30px;border-radius:10px;box-shadow:0 2px 12px rgba(20,48,106,.08)}
+main{max-width:860px;margin:18px auto;background-color:#fff;background-image:linear-gradient(rgba(255,255,255,.92),rgba(255,255,255,.92)),url('/gallery-living-room.jpg');background-size:cover;background-position:center top;background-repeat:no-repeat;padding:26px 30px;border-radius:10px;box-shadow:0 2px 12px rgba(20,48,106,.08)}
 .lang{display:none}.lang.show{display:block}
 .hdr{display:flex;gap:18px;align-items:center;border-bottom:3px solid var(--navy);padding-bottom:14px}
 .logo{width:96px;height:auto;flex:none}
@@ -43,7 +43,7 @@ td:last-child{width:38%}
 ul{padding-left:20px;margin:4px 0}ul.cols{columns:2;column-gap:28px}li{margin-bottom:3px;break-inside:avoid}
 footer{margin-top:22px;background:var(--navy);color:#fff;text-align:center;padding:10px;border-radius:6px;font-size:.9rem}
 @media(max-width:640px){main{margin:0;border-radius:0;padding:18px 16px}.hdr{flex-direction:column;align-items:flex-start}.meta{grid-template-columns:1fr}ul.cols{columns:1}h1{font-size:1.3rem}td:last-child{width:45%}}
-@media print{.bar{display:none}body{background:#fff}main{box-shadow:none;margin:0;max-width:none}.blank:empty:before{content:""}}
+@media print{.bar{display:none}body{background:#fff}main{box-shadow:none;margin:0;max-width:none;background-image:none}.blank:empty:before{content:""}}
 </style></head><body>
 <nav class="bar" aria-label="Language"><button data-l="en" class="on">English</button><button data-l="es">Español</button></nav>
 <main><section class="lang" lang="en" id="en">
