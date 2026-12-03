@@ -28,19 +28,21 @@ function assertSchemaAreas(names, source) {
   assertAreas(names.map(name => name.replace(/(?:, Nashville)?, TN$/, '')), source);
 }
 
-test('the home coverage banner and each service page list all 20 areas once', () => {
+test('the home coverage banner lists all 20 areas once', () => {
   assert.equal(areas.length, 20);
   assert.equal(new Set(areas).size, 20);
 
-  const banner = home.match(/<section class="coverage-banner"[^>]*>([\s\S]*?)<\/section>/)[1];
+  const banner = home.match(/<section class="coverage-banner" id="service-area"[^>]*>([\s\S]*?)<\/section>/)[1];
   const homeAreas = [...banner.matchAll(/<span class="coverage-city">([\s\S]*?)<\/span>/g)]
     .map(([, label]) => label.replace(/<svg[\s\S]*?<\/svg>/, '').trim());
   assertAreas(homeAreas, 'home coverage banner');
+});
 
+test('each service page links to the full coverage list', () => {
   for (const page of servicePages) {
-    const list = readPage(page).match(/<div class="area-list">([\s\S]*?)<\/div>/)[1];
-    const labels = [...list.matchAll(/<span>([^<]+)<\/span>/g)].map(([, label]) => label);
-    assertAreas(labels, page);
+    const html = readPage(page);
+    assert.match(html, /<a class="service-area-link" href="\/#service-area">View all 20 service areas<\/a>/, page);
+    assert.doesNotMatch(html, /class="area-list"/, page);
   }
 });
 
@@ -54,14 +56,14 @@ test('the required quote city field offers all areas and retains the Mount Julie
   }
 });
 
-test('the page descriptions and structured data cover the same areas', () => {
-  const coverage = `Serving ${areas.slice(0, -1).join(', ')}, and ${areas.at(-1)}.`;
+test('page descriptions summarize coverage and structured data lists every area', () => {
   for (const page of ['index.html', 'our-work.html', ...servicePages]) {
     const html = readPage(page);
     const descriptions = [...html.matchAll(/<meta (?:name="description"|property="og:description"|name="twitter:description")\s+content="([^"]+)">/g)];
     assert.equal(descriptions.length, 3, page);
     for (const [, description] of descriptions) {
-      assert.ok(description.endsWith(coverage), page);
+      assert.match(description, /Nashville metro area/, page);
+      assert.ok(description.length < 160, page);
     }
 
     const schema = businessSchema(html);
