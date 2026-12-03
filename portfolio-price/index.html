@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="data:," />
+  <title>Klinner Cleaning &amp; Maintenance — Portfolio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap');
+
+    :root {
+      color-scheme: light dark;
+      --ink: #08192d;
+      --ink-soft: #28384b;
+      --muted: #647180;
+      --paper: #f7faf9;
+      --surface: #ffffff;
+      --mist: #e9f0ef;
+      --line: #cbd8d6;
+      --aqua: #16cdbb;
+      --aqua-dark: #087f77;
+      --navy: #07182e;
+      --white: #ffffff;
+      --shadow: 0 24px 60px rgba(5, 24, 45, .12);
+      --radius-lg: 30px;
+      --radius-md: 18px;
+      --max: 1180px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #eef6f5;
+        --ink-soft: #c5d2d1;
+        --muted: #9badaa;
+        --paper: #0a141b;
+        --surface: #111f28;
+        --mist: #172a31;
+        --line: #294047;
+        --aqua: #2ed9c7;
+        --aqua-dark: #70e8dc;
+        --navy: #05111e;
+        --shadow: 0 24px 60px rgba(0, 0, 0, .28);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Montserrat", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    img { display: block; width: 100%; }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .wrap { width: min(calc(100% - 40px), var(--max)); margin-inline: auto; }
+    .eyebrow {
+      margin: 0 0 16px;
+      color: var(--aqua-dark);
+      font-size: .76rem;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2 {
+      font-family: "Newsreader", Georgia, serif;
+      font-weight: 600;
+      letter-spacing: -.035em;
+      line-height: .98;
+    }
+    h1 { font-size: clamp(3.1rem, 6.8vw, 6.7rem); margin-bottom: 26px; }
+    h2 { font-size: clamp(2.4rem, 5vw, 4.9rem); margin-bottom: 24px; }
+    h3 { font-size: 1.05rem; line-height: 1.3; }
+    p { color: var(--ink-soft); }
+    .lead { font-size: clamp(1.05rem, 2vw, 1.28rem); max-width: 720px; }
+    .section { padding: clamp(76px, 10vw, 132px) 0; }
+    .section-head { max-width: 820px; margin-bottom: 52px; }
+    .section-head p:last-child { margin-bottom: 0; }
+    .dark {
+      --ink: #f7fbfb;
+      --ink-soft: #cad8d8;
+      --muted: #9cb0b2;
+      --line: #2a4350;
+      background: var(--navy);
+      color: var(--ink);
+    }
+    .dark .eyebrow { color: var(--aqua); }
+
+    .hero {
+      min-height: min(900px, 96vh);
+      background: var(--navy);
+      color: var(--white);
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(380px, .95fr);
+      overflow: hidden;
+    }
+    .hero-copy {
+      padding: clamp(64px, 9vw, 120px) clamp(28px, 7vw, 96px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+    .hero-copy::before {
+      content: "";
+      width: 84px;
+      height: 5px;
+      background: var(--aqua);
+      position: absolute;
+      top: clamp(34px, 6vw, 74px);
+      left: clamp(28px, 7vw, 96px);
+    }
+    .hero .eyebrow { color: var(--aqua); }
+    .brand-strip {
+      width: fit-content;
+      margin: 0 0 34px;
+      padding: 0;
+      background: transparent;
+    }
+    .brand-logo {
+      width: clamp(138px, 15vw, 184px);
+      margin: 0;
+    }
+    .brand-logo img {
+      aspect-ratio: 1;
+      object-fit: contain;
+      filter: none;
+      box-shadow: none;
+    }
+    .hero .tagline { color: #d8e4e6; max-width: 700px; font-size: clamp(1.05rem, 1.8vw, 1.28rem); }
+    .hero-photo { position: relative; min-height: 560px; }
+    .hero-photo img { height: 100%; object-fit: cover; }
+    .hero-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(7,24,46,.35), transparent 45%);
+      pointer-events: none;
+    }
+    .contact-strip {
+      margin-top: auto;
+      padding-top: 44px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 26px;
+      color: #f1f7f7;
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+    .contact-strip a { text-decoration: none; border-bottom: 1px solid rgba(46,217,199,.55); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(300px, .85fr) minmax(0, 1.15fr);
+      gap: clamp(42px, 8vw, 100px);
+      align-items: center;
+    }
+    .about-photo { position: relative; }
+    .about-photo img { aspect-ratio: 4 / 5; object-fit: cover; box-shadow: var(--shadow); }
+    .about-photo::before {
+      content: "";
+      position: absolute;
+      width: 55%; height: 54%;
+      left: -22px; bottom: -22px;
+      background: var(--aqua);
+      z-index: -1;
+    }
+    .detail-note {
+      border-top: 1px solid var(--line);
+      margin-top: 34px;
+      padding-top: 28px;
+    }
+    .detail-note strong { display: block; font-size: .78rem; letter-spacing: .12em; margin-bottom: 10px; }
+    .detail-note p { font-family: "Newsreader", Georgia, serif; font-size: 1.5rem; line-height: 1.25; }
+    .audiences {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      margin-top: 16px;
+    }
+    .audience { background: var(--surface); padding: 34px; min-height: 170px; }
+    .audience span { color: var(--aqua-dark); font-size: .72rem; font-weight: 700; letter-spacing: .13em; }
+    .audience h3 { margin: 22px 0 0; font-family: "Newsreader", Georgia, serif; font-size: 1.65rem; font-weight: 500; }
+
+    .services-shell { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(44px, 8vw, 100px); }
+    .services-side { position: sticky; top: 24px; align-self: start; }
+    .services-side img { margin-top: 34px; aspect-ratio: 4 / 5; object-fit: cover; }
+    .service-list { border-top: 1px solid var(--line); }
+    .service-card {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 24px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .service-no { color: var(--aqua); font-size: 1.7rem; font-family: "Newsreader", Georgia, serif; }
+    .service-card h3 { font-size: 1.25rem; margin-bottom: 8px; color: var(--ink); }
+    .service-card p { margin: 0; }
+
+    .process-layout { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(40px, 7vw, 90px); align-items: stretch; }
+    .steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+    .step { background: var(--navy); padding: 34px; min-height: 220px; }
+    .step span { color: var(--aqua); font-family: "Newsreader", Georgia, serif; font-size: 2.1rem; }
+    .step h3 { margin: 34px 0 10px; color: #fff; }
+    .step p { margin: 0; color: #c8d5d8; }
+    .process-image { position: relative; min-height: 500px; }
+    .process-image img { height: 100%; object-fit: cover; }
+    .process-note {
+      position: absolute;
+      left: 0; right: 18%; bottom: 0;
+      background: var(--aqua);
+      color: #062a2c;
+      padding: 28px;
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 1.55rem;
+      line-height: 1.18;
+    }
+
+    .difference-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(50px, 9vw, 110px); }
+    .difference-intro { max-width: 620px; }
+    .difference-points { border-top: 1px solid var(--line); }
+    .difference-point { padding: 28px 0; border-bottom: 1px solid var(--line); }
+    .difference-point h3 { margin-bottom: 8px; }
+    .difference-point p { margin-bottom: 0; }
+
+    .gallery-intro { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 38px; }
+    .gallery-intro .section-head { margin: 0; }
+    .gallery-caption { max-width: 330px; font-family: "Newsreader", Georgia, serif; font-size: 1.35rem; line-height: 1.3; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: 170px; gap: 14px; }
+    .photo-tile { position: relative; overflow: hidden; background: var(--mist); }
+    .photo-tile img { height: 100%; object-fit: cover; transition: transform .6s ease; }
+    .photo-tile:hover img { transform: scale(1.025); }
+    .photo-tile span {
+      position: absolute; left: 14px; bottom: 14px;
+      background: rgba(7,24,46,.9); color: #fff;
+      font-size: .66rem; font-weight: 700; letter-spacing: .11em;
+      padding: 8px 10px;
+    }
+    .photo-tile:nth-child(1) { grid-column: span 5; grid-row: span 2; }
+    .photo-tile:nth-child(2) { grid-column: span 3; grid-row: span 2; }
+    .photo-tile:nth-child(3), .photo-tile:nth-child(4) { grid-column: span 4; }
+
+    .deep-clean { background: var(--mist); }
+    .deep-clean-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(300px, .92fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    .deep-clean-before,
+    .deep-clean-after { margin: 0; position: relative; overflow: hidden; background: var(--surface); }
+    .deep-clean-before { min-height: 640px; }
+    .deep-clean-before img,
+    .deep-clean-after img { height: 100%; object-fit: cover; }
+    .deep-clean-results { display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .deep-clean-after { min-height: 313px; }
+    .deep-clean-before figcaption,
+    .deep-clean-after figcaption {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      padding: 9px 11px;
+      background: rgba(7,24,46,.9);
+      color: #fff;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .11em;
+    }
+
+    .guest-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .guest-card { position: relative; }
+    .guest-card img { aspect-ratio: 4 / 3; object-fit: cover; }
+    .guest-card h3 { margin: 18px 0 0; }
+
+    .moveout-layout { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(42px, 7vw, 84px); align-items: center; }
+    .moveout-copy .lead { margin-bottom: 36px; }
+    .moveout-photos { display: grid; grid-template-columns: 1.2fr .8fr; grid-template-rows: repeat(2, 230px); gap: 12px; }
+    .moveout-photos figure { margin: 0; position: relative; overflow: hidden; }
+    .moveout-photos figure:first-child { grid-row: span 2; }
+    .moveout-photos img { height: 100%; object-fit: cover; }
+    .moveout-photos figcaption { position: absolute; left: 12px; bottom: 12px; padding: 7px 9px; background: rgba(7,24,46,.88); color: #fff; font-size: .63rem; font-weight: 700; letter-spacing: .1em; }
+
+    .pricing { background: var(--surface); }
+    .pricing + .pricing { border-top: 1px solid var(--line); }
+    .price-note {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 18px 20px;
+      margin: 0 0 34px;
+      border: 1px solid var(--aqua-dark);
+      background: color-mix(in srgb, var(--aqua) 10%, var(--surface));
+      color: var(--ink);
+      max-width: 900px;
+      font-size: .92rem;
+    }
+    .price-note::before { content: "BASE"; color: var(--aqua-dark); font-size: .68rem; font-weight: 700; letter-spacing: .12em; margin-top: 3px; }
+    .table-wrap { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 18px 10px; text-align: right; border-bottom: 1px solid var(--line); }
+    th:first-child, td:first-child { text-align: left; padding-left: 0; }
+    th:last-child, td:last-child { padding-right: 0; }
+    thead th { color: var(--muted); font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; vertical-align: bottom; }
+    tbody th { color: var(--ink); font-size: .88rem; }
+    tbody td { font-family: "Newsreader", Georgia, serif; font-size: 1.2rem; }
+    tbody td .starting-at, .price-card dd .starting-at { display: block; margin-bottom: 4px; color: var(--muted); font: 700 .58rem/1.2 "Montserrat", sans-serif; letter-spacing: .09em; text-transform: uppercase; }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    .larger-home { margin-top: 28px; padding: 28px; background: var(--navy); color: #fff; display: grid; grid-template-columns: 160px 1fr; gap: 20px; }
+    .larger-home strong { color: var(--aqua); font-size: .76rem; letter-spacing: .1em; }
+    .larger-home p { color: #d2dfdf; margin: 0; }
+    .disclaimer { font-size: .8rem; color: var(--muted); margin-top: 20px; max-width: 880px; }
+
+    .rate-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .rate-panel { padding: 34px; background: var(--mist); }
+    .rate-panel.wide { grid-column: 1 / -1; }
+    .rate-panel > h3 { margin-bottom: 24px; font-size: 1.2rem; }
+    .airbnb-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+    .airbnb-rate { background: var(--surface); padding: 20px 14px; text-align: center; }
+    .airbnb-rate.proposed { background: color-mix(in srgb, var(--aqua) 12%, var(--surface)); }
+    .airbnb-rate span { display: block; color: var(--muted); font-size: .68rem; min-height: 34px; }
+    .airbnb-rate .proposal-label { min-height: 0; margin-bottom: 8px; color: var(--aqua-dark); font-size: .58rem; font-weight: 700; letter-spacing: .1em; }
+    .airbnb-rate strong { display: block; margin-top: 12px; color: var(--ink); font-family: "Newsreader", Georgia, serif; font-size: 2rem; }
+    .airbnb-rate strong small { display: block; margin-bottom: 4px; color: var(--muted); font: 700 .58rem/1.2 "Montserrat", sans-serif; letter-spacing: .09em; text-transform: uppercase; }
+    .rate-foot { margin: 20px 0 0; font-size: .82rem; }
+    .addon-list { list-style: none; margin: 0; padding: 0; }
+    .addon-list li { display: flex; justify-content: space-between; gap: 18px; padding: 14px 0; border-top: 1px solid var(--line); }
+    .addon-list li:last-child { border-bottom: 1px solid var(--line); }
+    .addon-list strong { white-space: nowrap; color: var(--ink); }
+    .handyman-price { font-family: "Newsreader", Georgia, serif; font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1; color: var(--ink); margin-bottom: 20px; }
+    .handyman-price span { display: block; color: var(--aqua-dark); font: 700 .75rem/1.3 "Montserrat", sans-serif; letter-spacing: .1em; margin-bottom: 10px; }
+    .handyman-copy { max-width: 640px; }
+
+    .cta { padding: clamp(84px, 12vw, 150px) 0; background: var(--navy); color: #fff; }
+    .cta-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(44px, 8vw, 100px); align-items: end; }
+    .cta h2 { max-width: 760px; }
+    .cta p { color: #cbd8db; }
+    .contact-list { display: grid; gap: 14px; padding-top: 6px; }
+    .contact-list a, .contact-list span { text-decoration: none; color: #fff; font-weight: 600; }
+    .cta-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button {
+      min-height: 52px;
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0 24px;
+      background: var(--aqua);
+      color: #052b2d;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--aqua);
+    }
+    .button.secondary { background: transparent; color: #fff; border-color: #71828e; }
+    .fineprint { margin-top: 44px; padding-top: 24px; border-top: 1px solid #263b49; color: #91a3a9; font-size: .7rem; letter-spacing: .08em; }
+
+    .mobile-price-cards { display: none; }
+
+    @media (max-width: 900px) {
+      .hero { min-height: auto; grid-template-columns: 1fr; }
+      .hero-copy { min-height: 630px; }
+      .hero-photo { min-height: 460px; }
+      .about-grid, .services-shell, .process-layout, .difference-grid, .moveout-layout, .cta-grid { grid-template-columns: 1fr; }
+      .deep-clean-grid { grid-template-columns: 1fr; }
+      .deep-clean-before { min-height: 560px; }
+      .deep-clean-results { grid-template-columns: repeat(2, 1fr); grid-template-rows: none; }
+      .services-side { position: static; }
+      .services-side img { aspect-ratio: 16 / 9; }
+      .process-image { min-height: 560px; }
+      .gallery-grid { grid-auto-rows: 145px; }
+      .gallery-intro { align-items: flex-start; flex-direction: column; }
+      .rate-panels { grid-template-columns: 1fr; }
+      .rate-panel.wide { grid-column: auto; }
+    }
+
+    @media (max-width: 680px) {
+      .wrap { width: min(calc(100% - 28px), var(--max)); }
+      .section { padding: 68px 0; }
+      .hero-copy { padding: 78px 24px 42px; min-height: 590px; }
+      .hero-copy::before { left: 24px; top: 36px; width: 58px; }
+      .brand-strip {
+        width: fit-content;
+        margin-left: 0;
+        padding: 0;
+      }
+      .brand-logo { width: 142px; }
+      h1 { font-size: clamp(2.8rem, 13vw, 4.3rem); }
+      h2 { font-size: clamp(2.5rem, 12vw, 3.7rem); }
+      .hero-photo { min-height: 420px; }
+      .contact-strip { flex-direction: column; align-items: flex-start; }
+      .audiences, .steps, .guest-grid { grid-template-columns: 1fr; }
+      .audience { min-height: 0; }
+      .service-card { grid-template-columns: 46px 1fr; gap: 14px; }
+      .step { min-height: 0; }
+      .process-image { min-height: 460px; }
+      .process-note { right: 8%; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 220px; }
+      .photo-tile:nth-child(n) { grid-column: auto; grid-row: auto; }
+      .photo-tile:first-child { grid-column: 1 / -1; }
+      .deep-clean-before { min-height: 430px; }
+      .deep-clean-results { grid-template-columns: 1fr; }
+      .deep-clean-after { min-height: 360px; }
+      .moveout-photos { grid-template-columns: 1fr 1fr; grid-template-rows: 250px 180px; }
+      .moveout-photos figure:first-child { grid-column: 1 / -1; grid-row: auto; }
+      .desktop-table { display: none; }
+      .mobile-price-cards { display: grid; gap: 12px; }
+      .price-card { background: var(--mist); padding: 22px; }
+      .price-card h3 { margin-bottom: 16px; }
+      .price-card dl { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 10px 18px; }
+      .price-card dt { color: var(--muted); font-size: .78rem; }
+      .price-card dd { margin: 0; font-family: "Newsreader", Georgia, serif; font-size: 1.15rem; }
+      .larger-home { grid-template-columns: 1fr; }
+      .rate-panel { padding: 24px; }
+      .airbnb-grid { grid-template-columns: repeat(2, 1fr); }
+      .price-note { flex-direction: column; gap: 6px; }
+      .cta-actions { flex-direction: column; }
+      .button { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .photo-tile img { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="brand-strip"><div class="brand-logo"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="img-01" alt="Klinner Cleaning &amp; Maintenance logo" /></div></div>
+        <p class="eyebrow">Nashville, Tennessee</p>
+        <h1 id="hero-title">Cleaning &amp;<br>Maintenance<br>Portfolio</h1>
+        <p class="tagline">Professional cleaning and practical property care for short-term rentals, move-ins, move-outs, and deep cleans.</p>
+        <div class="contact-strip" aria-label="Contact information">
+          <span>KLINNERCLEANING.COM</span>
+          <a href="https://wa.me/16153798839" target="_blank" rel="noopener">WhatsApp (615) 379-8839</a>
+          <a href="mailto:info@klinnercleaning.com">info@klinnercleaning.com</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="img-02" alt="Bright, professionally cleaned open-plan living room and kitchen" />
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div class="about-photo">
+          <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="img-03" alt="Freshly prepared bedroom with a neatly made bed" loading="lazy" />
+        </div>
+        <div>
+          <p class="eyebrow">About Klinner</p>
+          <h2 id="about-title">Reliable care for the spaces people call home.</h2>
+          <p class="lead">Klinner Cleaning &amp; Maintenance serves Airbnb hosts, property managers, and clients across Nashville and the surrounding metro area.</p>
+          <div class="detail-note">
+            <strong>EXPERIENCE THAT SHOWS IN THE DETAILS</strong>
+            <p>From guest-ready turnovers to detailed deep cleans, every visit is organized around the property, the service requested, and a clear final result.</p>
+          </div>
+        </div>
+        <div class="audiences" aria-label="Who we serve">
+          <article class="audience"><span>MOVING IN OR OUT</span><h3>A clean start for the next chapter.</h3></article>
+          <article class="audience"><span>AIRBNB HOSTS</span><h3>Turnovers prepared for the next arrival.</h3></article>
+          <article class="audience"><span>PROPERTY MANAGERS</span><h3>Dependable support across changing needs.</h3></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pricing" aria-labelledby="airbnb-rates-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Starting prices</p>
+          <h2 id="airbnb-rates-title">Airbnb cleaning rates.</h2>
+          <p class="lead">Clear starting points for standard property conditions. Your final quote is confirmed before service begins.</p>
+        </div>
+        <div class="price-note"><span>Listed rates are base starting prices and may vary by the city or market served. The $279 move-in / move-out rate for a 3 bed / 2 bath property remains the base reference.</span></div>
+
+        <div class="table-wrap desktop-table">
+          <table>
+            <thead><tr><th scope="col">Service</th><th scope="col">Studio</th><th scope="col">1 Bed /<br>1 Bath</th><th scope="col">2 Bed /<br>1 Bath</th><th scope="col">2 Bed /<br>2 Bath</th><th scope="col">3 Bed /<br>2 Bath</th><th scope="col">3 Bed /<br>3 Bath</th><th scope="col">3 Bed /<br>3.5 Bath</th><th scope="col">4 Bed /<br>3 Bath</th><th scope="col">4 Bed /<br>4 Bath</th><th scope="col">4 Bed /<br>4.5 Bath</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Airbnb Cleaning</th><td>$85</td><td>$99</td><td>$135</td><td>$149</td><td>$175</td><td>$190</td><td>$205</td><td>$215</td><td>$230</td><td>$245</td></tr>
+              <tr><th scope="row">Deep Cleaning</th><td><span class="starting-at">Starting at</span>$139</td><td><span class="starting-at">Starting at</span>$169</td><td><span class="starting-at">Starting at</span>$219</td><td><span class="starting-at">Starting at</span>$249</td><td><span class="starting-at">Starting at</span>$279</td><td><span class="starting-at">Starting at</span>$299</td><td><span class="starting-at">Starting at</span>$315</td><td><span class="starting-at">Starting at</span>$329</td><td><span class="starting-at">Starting at</span>$349</td><td><span class="starting-at">Starting at</span>$365</td></tr>
+              <tr><th scope="row">Move-In / Move-Out</th><td><span class="starting-at">Starting at</span>$149</td><td><span class="starting-at">Starting at</span>$169</td><td><span class="starting-at">Starting at</span>$199</td><td><span class="starting-at">Starting at</span>$229</td><td><span class="starting-at">Starting at</span>$279</td><td><span class="starting-at">Starting at</span>$299</td><td><span class="starting-at">Starting at</span>$315</td><td><span class="starting-at">Starting at</span>$329</td><td><span class="starting-at">Starting at</span>$349</td><td><span class="starting-at">Starting at</span>$365</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mobile-price-cards" aria-label="Airbnb cleaning rates">
+          <article class="price-card"><h3>Studio</h3><dl><dt>Air-BNB</dt><dd>$85</dd><dt>Deep</dt><dd><span class="starting-at">Starting at</span>$139</dd><dt>Move-in / move-out</dt><dd><span class="starting-at">Starting at</span>$149</dd></dl></article>
+          <article class="price-card"><h3>1 Bed / 1 Bath</h3><dl><dt>Air-BNB</dt><dd>$99</dd><dt>Deep</dt><dd><span class="starting-at">Starting at</span>$169</dd><dt>Move-in / move-out</dt><dd><span class="starting-at">Starting at</span>$169</dd></dl></article>
+          <article class="price-card"><h3>2 Bed / 1 Bath</h3><dl><dt>Air-BNB</dt><dd>$135</dd><dt>Deep</dt><dd><span class="starting-at">Starting at</span>$219</dd><dt>Move-in / move-out</dt><dd><span class="starting-at">Starting at</span>$199</dd></dl></article>
+          <article class="price-card"><h3>2 Bed / 2 Bath</h3><dl><dt>Air-BNB</dt><dd>$149</dd><dt>Deep</dt><dd><span class="starting-at">Starting at</span>$249</dd><dt>Move-in / move-out</dt><dd><span class="starting-at">Starting at</span>$229</dd></dl></article>
+          <article class="price-card"><h3>3 Bed / 2 Bath</h3><dl><dt>Air-BNB</dt><dd>$175</dd><dt>Deep</dt><dd><span class="starting-at">Starting at</span>$279</dd><dt>Move-in / move-out</dt><dd><span class="starting-at">Starting at</span>$279</dd></dl></article>
+          <article class="price-card"><h3>3 Bed / 3 Bath</h3><dl><dt>Air-BNB</dt><dd>$190</dd><dt>Deep</dt><dd><span class="starting-at">Starting at</span>$299</dd><dt>Move-in / move-out</dt><dd><span class="starting-at">Starting at</span>$299</dd></dl></article>
+          <article class="price-card"><h3>3 Bed / 3.5 Bath</h3><dl><dt>Air-BNB</dt><dd>$205</dd><dt>Deep</dt><dd><span class="starting-at">Starting at</span>$315</dd><dt>Move-in / move-out</dt><dd><span class="starting-at">Starting at</span>$315</dd></dl></article>
+          <article class="price-card"><h3>4 Bed / 3 Bath</h3><dl><dt>Air-BNB</dt><dd>$215</dd><dt>Deep</dt><dd><span class="starting-at">Starting at</span>$329</dd><dt>Move-in / move-out</dt><dd><span class="starting-at">Starting at</span>$329</dd></dl></article>
+          <article class="price-card"><h3>4 Bed / 4 Bath</h3><dl><dt>Air-BNB</dt><dd>$230</dd><dt>Deep</dt><dd><span class="starting-at">Starting at</span>$349</dd><dt>Move-in / move-out</dt><dd><span class="starting-at">Starting at</span>$349</dd></dl></article>
+          <article class="price-card"><h3>4 Bed / 4.5 Bath</h3><dl><dt>Air-BNB</dt><dd>$245</dd><dt>Deep</dt><dd><span class="starting-at">Starting at</span>$365</dd><dt>Move-in / move-out</dt><dd><span class="starting-at">Starting at</span>$365</dd></dl></article>
+        </div>
+
+        <div class="larger-home"><strong>LARGER HOMES</strong><p>5+ bedroom homes: Airbnb cleaning by custom quote; deep cleaning starts at $399 and move-in / move-out cleaning starts at $399.</p></div>
+        <p class="disclaimer">Final price confirmed after a quick walkthrough or photos. Prices may vary for heavy buildup or pets.</p>
+        <p class="disclaimer">Starting prices reflect standard property condition. Size, condition, access, pet hair, laundry, special requests, and city or market may affect the final quote.</p>
+      </div>
+    </section>
+
+    <section class="section pricing" aria-labelledby="airbnb-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Starting prices</p>
+          <h2 id="airbnb-title">Airbnb, add-ons &amp; maintenance.</h2>
+          <p class="lead">Convenient options for short-term rentals and practical property-care needs.</p>
+        </div>
+        <div class="price-note"><span>These are base starting prices and may vary by city or market. Final pricing is confirmed for the property and requested scope.</span></div>
+
+        <div class="rate-panels">
+          <article class="rate-panel wide">
+            <h3>Airbnb turnover cleaning</h3>
+            <div class="airbnb-grid">
+              <div class="airbnb-rate proposed" aria-label="Studio from $85"><span class="proposal-label">PROPOSED RATE</span><span>STUDIO</span><strong><small>Starting from</small>$85</strong></div>
+              <div class="airbnb-rate" aria-label="1 bed / 1 bath from $99"><span>1 BED / 1 BATH</span><strong><small>Starting from</small>$99</strong></div>
+              <div class="airbnb-rate" aria-label="2 bed / 1 bath from $135"><span>2 BED / 1 BATH</span><strong><small>Starting from</small>$135</strong></div>
+              <div class="airbnb-rate" aria-label="2 bed / 2 bath from $149"><span>2 BED / 2 BATH</span><strong><small>Starting from</small>$149</strong></div>
+              <div class="airbnb-rate" aria-label="3 bed / 2 bath from $175"><span>3 BED / 2 BATH</span><strong><small>Starting from</small>$175</strong></div>
+            </div>
+            <p class="rate-foot">5+ bedroom short-term rentals: custom quote. Same-day turnover: +$30.</p>
+          </article>
+
+          <article class="rate-panel">
+            <h3>Popular add-ons</h3>
+            <ul class="addon-list">
+              <li><span>Inside oven</span><strong>$30</strong></li>
+              <li><span>Inside refrigerator</span><strong>$35</strong></li>
+              <li><span>Interior cabinets</span><strong>$40</strong></li>
+              <li><span>Extra laundry / linen load</span><strong>$25</strong></li>
+              <li><span>Heavy buildup, pet hair, or excessive mess</span><strong>$35–$75</strong></li>
+            </ul>
+          </article>
+
+          <article class="rate-panel">
+            <h3>Basic handyman</h3>
+            <div class="handyman-price"><span>MINIMUM SERVICE VISIT</span>$125</div>
+            <p class="handyman-copy">Includes the first hour. Additional labor is $75 per hour. Materials are billed separately.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark" aria-labelledby="services-title">
+      <div class="wrap services-shell">
+        <div class="services-side">
+          <p class="eyebrow">Services</p>
+          <h2 id="services-title">Professional cleaning for every transition.</h2>
+          <p class="lead">Flexible service options for short-term rentals, deep cleans, and properties between residents.</p>
+          <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="img-04" alt="Clean bedroom with white bedding and a dark accent wall" loading="lazy" />
+        </div>
+        <div class="service-list">
+          <article class="service-card"><span class="service-no">01</span><div><h3>Airbnb Cleaning</h3><p>Turnover cleaning focused on a clean, fresh, guest-ready space.</p></div></article>
+          <article class="service-card"><span class="service-no">02</span><div><h3>Move-In Cleaning</h3><p>Detailed cleaning before belongings arrive and a new chapter begins.</p></div></article>
+          <article class="service-card"><span class="service-no">03</span><div><h3>Move-Out Cleaning</h3><p>Top-to-bottom attention for a property changing hands.</p></div></article>
+          <article class="service-card"><span class="service-no">04</span><div><h3>Deep Cleaning</h3><p>Extra focus on buildup, detailed surfaces, and often-missed areas.</p></div></article>
+          <article class="service-card"><span class="service-no">05</span><div><h3>Basic Handyman</h3><p>Minor repairs, fixture replacements, caulking, touch-up painting, and small maintenance tasks.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="process-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">How we work</p>
+          <h2 id="process-title">A straightforward path from request to clean.</h2>
+          <p class="lead">Clear steps help align the service with the property and make the final result easy to review.</p>
+        </div>
+        <div class="process-layout">
+          <div class="steps">
+            <article class="step"><span>1</span><h3>Request a Quote</h3><p>Share the property type, location, and service needed.</p></article>
+            <article class="step"><span>2</span><h3>Confirm the Scope</h3><p>The work is aligned with the property's current condition and priorities.</p></article>
+            <article class="step"><span>3</span><h3>Complete the Service</h3><p>The team arrives equipped and works through the agreed cleaning needs.</p></article>
+            <article class="step"><span>4</span><h3>Review the Result</h3><p>The property is checked so it is ready for the client, resident, or next guest.</p></article>
+          </div>
+          <div class="process-image">
+            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="img-05" alt="Clean, bright hallway leading into a furnished room" loading="lazy" />
+            <div class="process-note">One point of contact.<br>Cleaning and practical property care.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark" aria-labelledby="difference-title">
+      <div class="wrap difference-grid">
+        <div class="difference-intro">
+          <p class="eyebrow">The Klinner Difference</p>
+          <h2 id="difference-title">More than a surface-level clean.</h2>
+          <p class="lead">The value is in dependable execution, visible results, and support that fits the realities of managing a property.</p>
+        </div>
+        <div class="difference-points">
+          <article class="difference-point"><h3>Property-aware service</h3><p>Cleaning plans adapt to short-term rentals, deep cleans, and property transitions.</p></article>
+          <article class="difference-point"><h3>Clear communication</h3><p>A direct process keeps expectations and next steps easier to understand.</p></article>
+          <article class="difference-point"><h3>Cleaning plus maintenance</h3><p>Basic handyman support can simplify small property-care needs under one company.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="gallery-intro">
+          <div class="section-head">
+            <p class="eyebrow">Selected work</p>
+            <h2 id="work-title">Clean spaces. Finished details.</h2>
+          </div>
+          <p class="gallery-caption">Real job photos show the standard of presentation Klinner works to deliver.</p>
+        </div>
+        <div class="gallery-grid">
+          <figure class="photo-tile"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="img-06" alt="Neatly made bed with crisp white linens" loading="lazy"><span>BEDROOM</span></figure>
+          <figure class="photo-tile"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="img-07" alt="Prepared bedroom with dark upholstered bed" loading="lazy"><span>BEDROOM</span></figure>
+          <figure class="photo-tile"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="img-08" alt="Clean kitchen sink and polished counter" loading="lazy"><span>KITCHEN</span></figure>
+          <figure class="photo-tile"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="img-09" alt="Guest-ready bunk room with neatly arranged beds" loading="lazy"><span>BUNK ROOM</span></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section deep-clean" aria-labelledby="deep-clean-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Deep cleaning results</p>
+          <h2 id="deep-clean-title">The difference is in the details.</h2>
+          <p class="lead">A real bathtub deep-cleaning transformation, shown from the starting condition through the finished result.</p>
+        </div>
+        <div class="deep-clean-grid">
+          <figure class="deep-clean-before">
+            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="img-10" alt="Bathtub and tiled shower surround before deep cleaning, with visible buildup" loading="lazy">
+            <figcaption>BEFORE</figcaption>
+          </figure>
+          <div class="deep-clean-results">
+            <figure class="deep-clean-after">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="img-11" alt="Bathtub and tiled shower surround after deep cleaning" loading="lazy">
+              <figcaption>AFTER</figcaption>
+            </figure>
+            <figure class="deep-clean-after">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="img-12" alt="Deep-cleaned bathtub and tile viewed from a second angle" loading="lazy">
+              <figcaption>FINISHED DETAIL</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark" aria-labelledby="guest-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Guest-ready details</p>
+          <h2 id="guest-title">Prepared with care.</h2>
+          <p class="lead">Clean, orderly presentation matters in every room—from sleeping space to shared amenities.</p>
+        </div>
+        <div class="guest-grid">
+          <article class="guest-card"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="img-13" alt="Family-ready sleeping space with multiple neatly made beds" loading="lazy"><h3>Family-ready sleeping space</h3></article>
+          <article class="guest-card"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="img-14" alt="Tidy entertainment area with games and seating" loading="lazy"><h3>Entertainment area</h3></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="moveout-title">
+      <div class="wrap moveout-layout">
+        <div class="moveout-copy">
+          <p class="eyebrow">Move-out cleaning</p>
+          <h2 id="moveout-title">A fresh start for the next resident.</h2>
+          <p class="lead">Detailed cleaning that helps a property feel clean, orderly, and ready for its next chapter.</p>
+        </div>
+        <div class="moveout-photos">
+          <figure><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="img-15" alt="Clean property exterior" loading="lazy"><figcaption>PROPERTY EXTERIOR</figcaption></figure>
+          <figure><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="img-16" alt="Empty, cleaned kitchen" loading="lazy"><figcaption>KITCHEN</figcaption></figure>
+          <figure><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="img-17" alt="Clean stovetop and cooking area" loading="lazy"><figcaption>COOKING AREA</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="wrap cta-grid">
+        <div>
+          <p class="eyebrow">Ready when your property is</p>
+          <h2 id="cta-title">Let's make your space shine.</h2>
+          <p class="lead">Request a custom quote for your rental, move, or deep cleaning needs.</p>
+          <div class="cta-actions">
+            <a class="button" href="mailto:info@klinnercleaning.com?subject=Request%20a%20Free%20Quote">Request a Free Quote</a>
+            <a class="button secondary" href="https://wa.me/16153798839" target="_blank" rel="noopener">Message us on WhatsApp</a>
+          </div>
+        </div>
+        <div class="contact-list" aria-label="Klinner contact details">
+          <a href="https://wa.me/16153798839" target="_blank" rel="noopener">WhatsApp (615) 379-8839</a>
+          <a href="mailto:info@klinnercleaning.com">info@klinnercleaning.com</a>
+          <span>Nashville, TN &amp; Metro Area</span>
+          <span>klinnercleaning.com</span>
+        </div>
+      </div>
+      <div class="wrap fineprint">KLINNER CLEANING &amp; MAINTENANCE</div>
+    </section>
+  </main>
+<script src="assets/data-01.js"></script>
+<script src="assets/data-02.js"></script>
+<script src="assets/data-03.js"></script>
+<script src="assets/data-04.js"></script>
+<script src="assets/data-05.js"></script>
+<script src="assets/data-06.js"></script>
+<script src="assets/data-07.js"></script>
+<script src="assets/data-08.js"></script>
+<script src="assets/data-09.js"></script>
+<script src="assets/data-10.js"></script>
+<script src="assets/data-11.js"></script>
+<script src="assets/data-12.js"></script>
+<script>document.querySelectorAll('img[data-img]').forEach(function(el){var v=window.__IMG&&window.__IMG[el.getAttribute('data-img')];if(v){el.src=v;}});</script>
+</body>
+</html>
