@@ -225,7 +225,7 @@ const FOOTER = `  <footer class="footer"><div class="container"><div class="foot
 function renderPost(post) {
   const { meta } = post;
   const url = `${SITE}/blog/${meta.slug}/`;
-  const image = meta.image ? `${SITE}${meta.image}` : `${SITE}/og-image.jpg`;
+  const image = meta.image ? `${SITE}${meta.image}` : `${SITE}/og-image.jpg?v=2`;
   const jsonld = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -332,11 +332,11 @@ ${thumb}          <div class="card-body">
   <meta property="og:title" content="Cleaning Tips &amp; Airbnb Host Guides | Klinner Cleaning Blog">
   <meta property="og:description" content="Cleaning tips, Airbnb turnover guides and home care advice for Nashville homeowners and short-term rental hosts.">
   <meta property="og:url" content="${SITE}/blog/">
-  <meta property="og:image" content="${SITE}/og-image.jpg">
+  <meta property="og:image" content="${SITE}/og-image.jpg?v=2">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Cleaning Tips &amp; Airbnb Host Guides | Klinner Cleaning Blog">
   <meta name="twitter:description" content="Cleaning tips and Airbnb turnover guides for Nashville hosts.">
-  <meta name="twitter:image" content="${SITE}/og-image.jpg">
+  <meta name="twitter:image" content="${SITE}/og-image.jpg?v=2">
 ${HEAD_COMMON}
 ${BLOG_CSS}
 </head>

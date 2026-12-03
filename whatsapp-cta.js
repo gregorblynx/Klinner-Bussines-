@@ -4,9 +4,9 @@
 
   const link = document.createElement('a');
   link.id = id;
-  link.href = 'https://wa.me/16156694072?text=Hi%20Klinner%2C%20I%27d%20like%20a%20cleaning%20quote.';
+  link.href = 'https://wa.me/message/IYOSBJNJC77TK1';
   link.target = '_blank';
-  link.rel = 'noopener noreferrer';
+  link.rel = 'noopener';
   link.title = 'Chat on WhatsApp';
   link.setAttribute('aria-label', 'Chat with Klinner on WhatsApp');
   link.innerHTML = '<svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"><path d="M27.3 15.2a11.1 11.1 0 0 1-16.4 9.8L5 27l1.9-5.4A11.1 11.1 0 1 1 27.3 15.2Z"/><path d="M12.2 10.3c.3-.7.7-.6 1.1-.6h.7c.2 0 .5.1.6.5l1 2.3c.1.3.1.5 0 .7l-.7.8c-.2.2-.3.4-.1.7.6 1 1.5 1.9 2.5 2.5.3.2.5.1.7-.1l.8-.9c.2-.2.4-.3.7-.1l2.3 1.1c.4.2.4.5.4.7 0 .7-.4 1.6-1 2-.4.3-1 .5-1.7.4-1.1-.2-3.2-1.2-5.2-3.1-1.8-1.8-2.8-3.9-3-5.1-.1-.7.1-1.3.4-1.7Z"/></svg><span>WhatsApp</span>';

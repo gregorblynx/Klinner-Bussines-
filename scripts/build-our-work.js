@@ -102,6 +102,7 @@ function renderJsonLd(data) {
     name: 'Klinner Cleaning & Maintenance',
     url: SITE,
     image: `${SITE}/klinner-logo.png`,
+    telephone: '+1-615-379-8839',
     email: 'info@klinnercleaning.com',
     address: { '@type': 'PostalAddress', addressLocality: 'Nashville', addressRegion: 'TN', postalCode: '37201', addressCountry: 'US' },
     areaServed: { '@type': 'City', name: 'Nashville', containedInPlace: { '@type': 'State', name: 'Tennessee' } },
