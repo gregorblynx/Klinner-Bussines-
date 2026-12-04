@@ -222,18 +222,21 @@ const FOOTER = `  <footer class="footer"><div class="container"><div class="foot
   <script src="/pwa-install.js" defer></script>`;
 
 /* ---------- post page ---------- */
-function renderPost(post) {
-  const { meta } = post;
-  const url = `${SITE}/blog/${meta.slug}/`;
-  const image = meta.image ? `${SITE}${meta.image}` : `${SITE}/og-image.jpg?v=2`;
-  const jsonld = JSON.stringify({
+const BUSINESS_ID = `${SITE}/#business`;
+
+function lastMod(meta) {
+  return meta.updated && meta.updated > meta.date ? meta.updated : meta.date;
+}
+
+function articleSchema(meta, url, image) {
+  return {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: meta.title,
     description: meta.description,
     image,
     datePublished: meta.date,
-    dateModified: meta.date,
+    dateModified: lastMod(meta),
     mainEntityOfPage: url,
     author: { '@type': 'Organization', name: 'Klinner Cleaning & Maintenance', url: SITE },
     publisher: {
@@ -241,7 +244,53 @@ function renderPost(post) {
       name: 'Klinner Cleaning & Maintenance',
       logo: { '@type': 'ImageObject', url: `${SITE}/klinner-logo.png` }
     }
-  });
+  };
+}
+
+function blogPostingSchema(meta, url, image) {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BlogPosting',
+        '@id': `${url}#article`,
+        headline: meta.title,
+        description: meta.description,
+        image,
+        datePublished: meta.date,
+        dateModified: lastMod(meta),
+        mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+        author: { '@id': BUSINESS_ID },
+        publisher: { '@id': BUSINESS_ID }
+      },
+      {
+        '@type': ['HouseCleaningService', 'LocalBusiness'],
+        '@id': BUSINESS_ID,
+        name: 'Klinner Cleaning & Maintenance',
+        telephone: '+1-615-379-8839',
+        url: SITE,
+        logo: { '@type': 'ImageObject', url: `${SITE}/klinner-logo.png` }
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${url}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+          { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE}/blog/` },
+          { '@type': 'ListItem', position: 3, name: meta.title, item: url }
+        ]
+      }
+    ]
+  };
+}
+
+function renderPost(post) {
+  const { meta } = post;
+  const url = `${SITE}/blog/${meta.slug}/`;
+  const image = meta.image ? `${SITE}${meta.image}` : `${SITE}/og-image.jpg?v=2`;
+  const jsonld = JSON.stringify(meta.schema === 'BlogPosting'
+    ? blogPostingSchema(meta, url, image)
+    : articleSchema(meta, url, image));
 
   const featured = meta.image
     ? `  <div class="container"><div class="post-featured"><img src="${escAttr(meta.image)}" alt="${escAttr(meta.image_alt || meta.title)}">${meta.image_caption ? `<div style="background:var(--off-white);color:var(--gray-600);font-size:.8rem;line-height:1.4;padding:9px 14px">${esc(meta.image_caption)}</div>` : ''}</div></div>\n`
@@ -348,6 +397,7 @@ ${nav('blog')}
       <span class="eyebrow">Klinner Blog</span>
       <h1>Cleaning Tips &amp; Host Guides</h1>
       <p class="post-meta" style="max-width:640px">Practical cleaning advice for Nashville homeowners and short-term rental hosts — from the team that cleans them every day.</p>
+${posts.some((p) => p.meta.slug === 'nashville-holiday-airbnb-turnover-guide') ? `      <p class="post-meta" style="max-width:720px;margin-top:16px"><a href="/blog/nashville-holiday-airbnb-turnover-guide/" style="color:#fff;font-weight:700;text-decoration:underline">Nashville Airbnb turnover cleaning</a> — the holiday turnover guide for short-term rental hosts.</p>\n` : ''}
     </div>
   </header>
   <main>
@@ -376,14 +426,17 @@ ${FOOTER}
 function updateSitemap(posts) {
   const file = path.join(ROOT, 'sitemap.xml');
   let xml = fs.readFileSync(file, 'utf8');
-  // Use the newest publication date so a no-op rebuild does not create a
+  // Use explicit publication/updated dates so a no-op rebuild does not create a
   // timezone-dependent sitemap diff.
-  const today = posts[0]?.meta.date || new Date().toISOString().slice(0, 10);
+  const today = posts.reduce((max, p) => {
+    const stamp = lastMod(p.meta);
+    return stamp > max ? stamp : max;
+  }, posts[0]?.meta.date || '1970-01-01');
   const entries = [
     `  <!-- BLOG:START (managed by build-blog.js — do not edit between markers) -->`,
     `  <url>\n    <loc>${SITE}/blog/</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>`,
     ...posts.map((p) =>
-      `  <url>\n    <loc>${SITE}/blog/${p.meta.slug}/</loc>\n    <lastmod>${p.meta.date}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>`),
+      `  <url>\n    <loc>${SITE}/blog/${p.meta.slug}/</loc>\n    <lastmod>${lastMod(p.meta)}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>`),
     `  <!-- BLOG:END -->`
   ].join('\n');
 
