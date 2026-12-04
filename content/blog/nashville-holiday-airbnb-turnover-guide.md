@@ -94,4 +94,4 @@ Klinner Cleaning & Maintenance helps Airbnb hosts and property managers across N
 
 Want to see real results first? Browse our [recent work](https://klinnercleaning.com/our-work.html).
 
-**Ready to plan your December and New Year's turnovers? [Message us on WhatsApp](https://wa.me/message/IYOSBJNJC77TK1) at +1 (615) 379-8839 for a quick quote.**
+**Ready to plan your December and New Year's turnovers? [Message us on WhatsApp](https://wa.me/message/IYOSBJNJC77TK1) or text us at [+1 (615) 379-8839](sms:+16153798839). You can also [request a quote](/index.html#quote) through our quote request form.**
