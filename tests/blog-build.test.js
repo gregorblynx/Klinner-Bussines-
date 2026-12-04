@@ -64,7 +64,9 @@ test('holiday turnover guide is registered with local SEO and the approved facts
   assert.match(body, /\]\(\/airbnb-cleaning\.html\)/);
   assert.match(body, /\]\(https:\/\/klinnercleaning\.com\/our-work\.html\)/);
   assert.match(body, /\]\(https:\/\/wa\.me\/message\/IYOSBJNJC77TK1\)/);
-  assert.match(body, /\+1 \(615\) 379-8839/);
+  assert.match(body, /\]\(sms:\+16153798839\)/);
+  assert.match(body, /\]\(\/index\.html#quote\)/);
+  assert.match(body, /text us at \[\+1 \(615\) 379-8839\]\(sms:\+16153798839\)/);
   assert.match(body, /Nashville and nearby metro areas/);
   assert.doesNotMatch(body, /Middle Tennessee|homeowner|residential/i);
   assert.doesNotMatch(body, /^# /m);
@@ -91,6 +93,9 @@ test('holiday turnover guide is registered with local SEO and the approved facts
   assert.match(html, /href="\/airbnb-cleaning\.html"/);
   assert.match(html, /href="https:\/\/klinnercleaning\.com\/our-work\.html"/);
   assert.match(html, /href="https:\/\/wa\.me\/message\/IYOSBJNJC77TK1"/);
+  assert.match(html, /href="sms:\+16153798839"/);
+  assert.match(html, /or text us at <a href="sms:\+16153798839">\+1 \(615\) 379-8839<\/a>/);
+  assert.match(html, /<a href="\/index\.html#quote">request a quote<\/a> through our quote request form/);
 
   assert.match(index, new RegExp(`href="/blog/${HOLIDAY_SLUG}/"`));
   assert.match(index, /Nashville Airbnb turnover cleaning/);
