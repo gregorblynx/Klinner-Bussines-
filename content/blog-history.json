@@ -30,6 +30,16 @@
       "publicationDate": "2026-09-04",
       "pullRequestStatus": "draft",
       "source": "github-actions"
+    },
+    {
+      "title": "Holiday Turnover Nashville TN for Airbnb Hosts",
+      "slug": "nashville-holiday-airbnb-turnover-guide",
+      "primaryKeyword": "Nashville Airbnb turnover cleaning",
+      "searchIntent": "Practical holiday and New Year planning for Nashville Airbnb hosts and property managers who need tighter turnover schedules",
+      "category": "local-commercial",
+      "publicationDate": "2026-12-04",
+      "pullRequestStatus": "pending-review",
+      "source": "approved-draft"
     }
   ]
 }

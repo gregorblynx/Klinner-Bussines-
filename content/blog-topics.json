@@ -42,6 +42,20 @@
       "slug": "new-construction-move-in-cleaning-nashville",
       "status": "draft-pr",
       "createdAt": "2026-09-04"
+    },
+    {
+      "articleTitle": "Holiday Turnover Nashville TN for Airbnb Hosts",
+      "primaryKeyword": "Nashville Airbnb turnover cleaning",
+      "searchIntent": "Practical holiday and New Year planning for Nashville Airbnb hosts and property managers who need tighter turnover schedules",
+      "relatedService": "Airbnb Cleaning",
+      "targetAudience": "Nashville Airbnb hosts and property managers preparing December and New Year turnovers",
+      "seoValue": "This topic covers holiday and New Year turnover timing for Nashville short-term rentals, separate from the existing everyday Airbnb turnover checklist.",
+      "estimatedDifficulty": "Medium",
+      "priority": "High",
+      "category": "local-commercial",
+      "slug": "nashville-holiday-airbnb-turnover-guide",
+      "status": "pending-review",
+      "createdAt": "2026-12-04"
     }
   ]
 }

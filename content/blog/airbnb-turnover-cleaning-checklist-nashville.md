@@ -1,6 +1,7 @@
 ---
 title: "Airbnb Turnover Cleaning Checklist: What Nashville Hosts Should Expect"
 date: 2026-07-10
+updated: 2026-12-04
 description: "A room-by-room Airbnb turnover cleaning checklist for Nashville hosts — what a professional clean should cover between guests, plus timing tips and common mistakes to avoid."
 slug: airbnb-turnover-cleaning-checklist-nashville
 image: /servicios/airbnb-cleaning-gallery/airbnb-02.jpg
@@ -10,6 +11,8 @@ keywords: airbnb turnover cleaning nashville, airbnb cleaning checklist, short t
 If you host on Airbnb or VRBO in Nashville, you already know the review that hurts the most: *"the place wasn't clean."* Cleanliness is the one category guests judge without mercy — and in a market as competitive as Nashville, where thousands of short-term rentals fight for the same weekend visitors, a single missed detail can cost you a five-star streak.
 
 A turnover clean is not a regular house clean. It has a deadline (your next check-in), a standard (hotel-level presentation), and a hidden job (spotting damage and restocking before the next guest walks in). Here is the checklist a professional turnover should cover, room by room.
+
+For December and New Year's timing, see the [holiday turnover Nashville TN guide](/blog/nashville-holiday-airbnb-turnover-guide/).
 
 ## Living areas and bedrooms
 
