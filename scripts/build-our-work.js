@@ -12,6 +12,7 @@
 const fs = require('fs');
 const path = require('path');
 const { loadPricing, validatePricing, startingPrice } = require('./pricing');
+const serviceAreas = require('../data/service-areas.json');
 
 const SITE = 'https://klinnercleaning.com';
 const PAGE = path.join(__dirname, '..', 'our-work.html');
@@ -80,11 +81,15 @@ function renderSummary(data) {
 }
 
 function renderJsonLd(data) {
+  const areaServed = serviceAreas.map(area => {
+    const region = area === 'The Gulch' || area === '12 South' ? 'Nashville, TN' : 'TN';
+    return `${area}, ${region}`;
+  });
   const offers = Object.entries(data.services).map(([slug, service]) => {
     const low = lowestRow(service);
     const offer = {
       '@type': 'Offer',
-      itemOffered: { '@type': 'Service', name: service.name, url: `${SITE}/${service.pagePath}`, areaServed: 'Nashville, TN' }
+      itemOffered: { '@type': 'Service', name: service.name, url: `${SITE}/${service.pagePath}`, areaServed }
     };
     if (low) {
       offer.priceSpecification = {
@@ -105,7 +110,7 @@ function renderJsonLd(data) {
     telephone: '+1-615-379-8839',
     email: 'info@klinnercleaning.com',
     address: { '@type': 'PostalAddress', addressLocality: 'Nashville', addressRegion: 'TN', postalCode: '37201', addressCountry: 'US' },
-    areaServed: ['Nashville, TN', 'Franklin, TN', 'Brentwood, TN', 'Belle Meade, TN', 'Green Hills, TN', 'West Meade, TN', 'Forest Hills, TN', 'Germantown, TN', 'Hermitage, TN', 'Mount Juliet, TN', 'Murfreesboro, TN', 'Downtown Nashville, TN', 'The Gulch, Nashville, TN', '12 South, Nashville, TN'],
+    areaServed,
     hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Cleaning services and starting prices', itemListElement: offers },
     mainEntityOfPage: `${SITE}/our-work.html`
   };
@@ -115,7 +120,7 @@ function renderJsonLd(data) {
     serviceType: 'Turnover cleaning',
     url: `${SITE}/airbnb-cleaning.html#turnovers`,
     provider: { '@id': `${SITE}/#business` },
-    areaServed: 'Nashville, TN',
+    areaServed,
     description: 'Turnover cleaning for Nashville hosts and property managers.'
   };
   const breadcrumb = {
@@ -125,8 +130,9 @@ function renderJsonLd(data) {
       { '@type': 'ListItem', position: 2, name: 'Nashville Rental Cleaning Prices', item: `${SITE}/our-work.html` }
     ]
   };
-  const graph = { '@context': 'https://schema.org', '@graph': [ld, turnover, breadcrumb] };
-  return '<script type="application/ld+json">\n' + JSON.stringify(graph, null, 2) + '\n</script>';
+  const business = { '@context': 'https://schema.org', ...ld, areaServed };
+  const extras = { '@context': 'https://schema.org', '@graph': [turnover, breadcrumb] };
+  return '<script type="application/ld+json">\n' + JSON.stringify(business, null, 2) + '\n</script>\n<script type="application/ld+json">\n' + JSON.stringify(extras, null, 2) + '\n</script>';
 }
 
 function replaceBlock(html, name, content) {

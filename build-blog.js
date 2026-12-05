@@ -272,7 +272,7 @@ const FOOTER = `  <footer class="footer"><div class="container"><div class="foot
 
 /* ---------- post page ---------- */
 const BUSINESS_ID = `${SITE}/#business`;
-const AREAS = ['Nashville, TN','Franklin, TN','Brentwood, TN','Belle Meade, TN','Green Hills, TN','West Meade, TN','Forest Hills, TN','Germantown, TN','Hermitage, TN','Mount Juliet, TN','Murfreesboro, TN','Downtown Nashville, TN','The Gulch, Nashville, TN','12 South, Nashville, TN'];
+const AREAS = require('./data/service-areas.json').map((area) => `${area}, ${area === 'The Gulch' || area === '12 South' ? 'Nashville, TN' : 'TN'}`);
 
 function businessNode() {
   return {

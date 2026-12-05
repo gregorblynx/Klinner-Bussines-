@@ -104,6 +104,6 @@ A dedicated turnover team gives you a repeatable standard, a same-day damage rep
 
 ## Get guest-ready without lifting a finger
 
-Klinner Cleaning & Maintenance handles Airbnb and short-term rental turnovers across Nashville, Franklin, Brentwood, Green Hills, The Gulch, 12 South and the surrounding metro area. We work around your checkout windows, follow a consistent room-by-room checklist, restock the supplies you provide, and flag any issues before your next guest arrives — all backed by $1M general liability coverage.
+Klinner Cleaning & Maintenance handles Airbnb and short-term rental turnovers across Nashville, Franklin, Brentwood, Green Hills, The Gulch, 12 South and the surrounding metro area. [View all service areas](/#service-area). We work around your checkout windows, follow a consistent room-by-room checklist, restock the supplies you provide, and flag any issues before your next guest arrives — all backed by $1M general liability coverage.
 
 **Ready for stress-free turnovers?** [Request your free quote](/index.html#quote) and tell us about your property and your typical turnover window.
