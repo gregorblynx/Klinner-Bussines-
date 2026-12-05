@@ -12,12 +12,12 @@ import {
 const serviceSource = fs.readFileSync(new URL('../deep-cleaning.html', import.meta.url), 'utf8');
 
 test('source verification accepts an exact confirmed quote', () => {
-  const quote = 'Deep Cleaning in Nashville, TN';
+  const quote = 'Rental Deep Cleaning Nashville';
   assert.equal(sourceQuoteSupported(serviceSource, quote), true);
 });
 
 test('source verification accepts confirmed text kept in order across page markup', () => {
-  const quote = 'Deep Cleaning in Nashville, TN A more detailed clean for buildup, busy seasons, special occasions and homes that need extra attention.';
+  const quote = 'Rental Deep Cleaning Nashville A more detailed clean for rental build-up, busy guest seasons, and turnovers that need extra attention.';
   assert.equal(sourceQuoteSupported(serviceSource, quote), true);
 });
 
@@ -34,7 +34,7 @@ test('company claims must be meaningfully related to their source quote', () => 
       {
         claim: 'Klinner guarantees same-day service everywhere.',
         sourcePath: 'deep-cleaning.html',
-        sourceQuote: 'Deep Cleaning in Nashville, TN'
+        sourceQuote: 'Rental Deep Cleaning Nashville'
       }
     ], [{ path: 'deep-cleaning.html', text: serviceSource }]),
     /not sufficiently supported/

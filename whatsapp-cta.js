@@ -19,14 +19,14 @@
   const style = document.createElement('style');
   style.textContent = `
     #${id} {
-      align-items: center; background: #2ABFBF; border-radius: 50%; bottom: 24px;
+      align-items: center; background: #0f7676; border-radius: 50%; bottom: 24px;
       box-shadow: 0 8px 22px rgba(42, 191, 191, .35); color: #fff; display: inline-flex;
       height: 52px; justify-content: center; left: 24px; position: fixed;
       text-decoration: none; transition: background .3s ease, box-shadow .3s ease, transform .3s ease;
       width: 52px; z-index: 1001;
     }
-    #${id}:hover, #${id}:focus-visible { background: #1a9e9e; color: #fff; transform: translateY(-2px); }
-    #${id}.is-whatsapp-green { background: #25D366; box-shadow: 0 8px 24px rgba(37, 211, 102, .48); }
+    #${id}:hover, #${id}:focus-visible { background: #0b5e5e; color: #fff; transform: translateY(-2px); }
+    #${id}.is-whatsapp-green { background: #075E54; box-shadow: 0 8px 24px rgba(7, 94, 84, .48); }
     #${id}:focus-visible { outline: 3px solid #173f5f; outline-offset: 3px; }
     #${id} svg { height: 21px; width: 21px; }
     #${id} span { position: absolute; clip: rect(0 0 0 0); clip-path: inset(50%); height: 1px; overflow: hidden; white-space: nowrap; width: 1px; }

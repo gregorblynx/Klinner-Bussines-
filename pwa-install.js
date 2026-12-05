@@ -35,7 +35,7 @@
     '#klinnerInstallBanner .kib-text{flex:1;min-width:0}' +
     '#klinnerInstallBanner .kib-title{font-weight:700;font-size:15px;line-height:1.25}' +
     '#klinnerInstallBanner .kib-sub{font-size:12.5px;opacity:.85;margin-top:2px}' +
-    '#klinnerInstallBanner button.kib-cta{background:#2ABFBF;color:#fff;border:none;border-radius:10px;' +
+    '#klinnerInstallBanner button.kib-cta{background:#0f7676;color:#fff;border:none;border-radius:10px;' +
       'font-weight:700;font-size:14px;padding:10px 16px;cursor:pointer;flex-shrink:0}' +
     '#klinnerInstallBanner button.kib-close{background:none;border:none;color:#fff;opacity:.6;font-size:20px;' +
       'line-height:1;padding:4px;cursor:pointer;flex-shrink:0;align-self:flex-start;margin:-4px -6px 0 0}' +

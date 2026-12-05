@@ -1,6 +1,7 @@
 ---
 title: "Holiday Turnover Nashville TN for Airbnb Hosts"
-seo_title: "Nashville Airbnb Turnover Cleaning: Holiday Turnover Guide"
+seo_title: "Holiday Airbnb Turnover Nashville | Klinner"
+updated: 2026-12-05
 date: 2026-12-04
 description: "Holiday turnover Nashville TN guide for short-term rental cleaning Nashville hosts: tighter schedules, winter mess, decor, heating, and guest-ready resets."
 slug: nashville-holiday-airbnb-turnover-guide

@@ -97,19 +97,36 @@ function renderJsonLd(data) {
     return offer;
   });
   const ld = {
-    '@context': 'https://schema.org',
-    '@type': 'HouseCleaningService',
+    '@type': ['CleaningService', 'LocalBusiness'],
+    '@id': `${SITE}/#business`,
     name: 'Klinner Cleaning & Maintenance',
-    url: SITE,
+    url: `${SITE}/`,
     image: `${SITE}/klinner-logo.png`,
     telephone: '+1-615-379-8839',
     email: 'info@klinnercleaning.com',
     address: { '@type': 'PostalAddress', addressLocality: 'Nashville', addressRegion: 'TN', postalCode: '37201', addressCountry: 'US' },
-    areaServed: { '@type': 'City', name: 'Nashville', containedInPlace: { '@type': 'State', name: 'Tennessee' } },
+    areaServed: ['Nashville, TN', 'Franklin, TN', 'Brentwood, TN', 'Belle Meade, TN', 'Green Hills, TN', 'West Meade, TN', 'Forest Hills, TN', 'Germantown, TN', 'Hermitage, TN', 'Mount Juliet, TN', 'Murfreesboro, TN', 'Downtown Nashville, TN', 'The Gulch, Nashville, TN', '12 South, Nashville, TN'],
     hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Cleaning services and starting prices', itemListElement: offers },
     mainEntityOfPage: `${SITE}/our-work.html`
   };
-  return '<script type="application/ld+json">\n' + JSON.stringify(ld, null, 2) + '\n</script>';
+  const turnover = {
+    '@type': 'Service',
+    name: 'Turnover Cleaning',
+    serviceType: 'Turnover cleaning',
+    url: `${SITE}/airbnb-cleaning.html#turnovers`,
+    provider: { '@id': `${SITE}/#business` },
+    areaServed: 'Nashville, TN',
+    description: 'Turnover cleaning for Nashville hosts and property managers.'
+  };
+  const breadcrumb = {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'Nashville Rental Cleaning Prices', item: `${SITE}/our-work.html` }
+    ]
+  };
+  const graph = { '@context': 'https://schema.org', '@graph': [ld, turnover, breadcrumb] };
+  return '<script type="application/ld+json">\n' + JSON.stringify(graph, null, 2) + '\n</script>';
 }
 
 function replaceBlock(html, name, content) {

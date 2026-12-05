@@ -3,7 +3,8 @@ title: "New Construction Move-In Cleaning in Nashville: A Pre-Unpacking Guide"
 date: 2026-09-04
 description: "Plan new construction move-in cleaning in Nashville with a practical guide to timing, dust, room priorities, access, surface notes, and final inspection."
 slug: new-construction-move-in-cleaning-nashville
-seo_title: "New Construction Move-In Cleaning Nashville Guide"
+seo_title: "New Build Move-In Cleaning Nashville | Klinner"
+updated: 2026-12-05
 excerpt: "A practical guide to planning move-in cleaning for a newly built or renovated Nashville-area home, including project sequencing, room priorities, finish restrictions, access, and final inspection."
 keywords: new construction move-in cleaning Nashville, new home cleaning Nashville, move-in cleaning for new construction, Nashville move-in cleaning service, pre-move cleaning checklist, new build cleaning checklist, cleaning before unpacking, new construction home cleaning
 image: "/images/blog/new-construction-move-in-cleaning-nashville-editorial.webp"

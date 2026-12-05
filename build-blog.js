@@ -36,7 +36,7 @@ function escAttr(s) { return esc(s).replace(/"/g, '&quot;'); }
 
 function inline(s) {
   return s
-    .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, '<img src="$2" alt="$1" loading="lazy">')
+    .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (m, alt, src) => `<img src="${src}" alt="${alt}"${whAttr(src)} loading="lazy">`)
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>')
     .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
@@ -47,8 +47,52 @@ function inline(s) {
    Renders a BEFORE/AFTER photo pair. img-base is the path without extension;
    .webp and .jpg versions must both exist (e.g. /images/blog/turnover-bathroom-before).
    ::duo works the same but without the BEFORE/AFTER badges. */
+function imageSize(file) {
+  try {
+    const buf = fs.readFileSync(file);
+    if (buf[0] === 0x89 && buf[1] === 0x50) {
+      return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) };
+    }
+    if (buf[0] === 0xff && buf[1] === 0xd8) {
+      let i = 2;
+      while (i < buf.length - 8) {
+        if (buf[i] !== 0xff) { i += 1; continue; }
+        const marker = buf[i + 1];
+        if (marker === 0xc0 || marker === 0xc1 || marker === 0xc2) {
+          return { h: buf.readUInt16BE(i + 5), w: buf.readUInt16BE(i + 7) };
+        }
+        const len = buf.readUInt16BE(i + 2);
+        i += 2 + len;
+      }
+    }
+    if (buf.toString('ascii', 0, 4) === 'RIFF' && buf.toString('ascii', 8, 12) === 'WEBP') {
+      if (buf.toString('ascii', 12, 16) === 'VP8X') {
+        return { w: 1 + buf.readUIntLE(24, 3), h: 1 + buf.readUIntLE(27, 3) };
+      }
+      if (buf.toString('ascii', 12, 16) === 'VP8 ') {
+        return { w: buf.readUInt16LE(26) & 0x3fff, h: buf.readUInt16LE(28) & 0x3fff };
+      }
+    }
+  } catch (err) { /* missing source image */ }
+  return null;
+}
+
+function whAttr(src) {
+  const clean = src.split('?')[0];
+  const abs = path.join(ROOT, clean.replace(/^\//, ''));
+  const dim = imageSize(abs);
+  return dim ? ` width="${dim.w}" height="${dim.h}"` : '';
+}
+
 function picture(base, alt) {
-  return `<picture><source srcset="${escAttr(base)}.webp" type="image/webp"><img src="${escAttr(base)}.jpg" alt="${escAttr(alt)}" loading="lazy"></picture>`;
+  return `<picture><source srcset="${escAttr(base)}.webp" type="image/webp"><img src="${escAttr(base)}.jpg" alt="${escAttr(alt)}"${whAttr(base + '.jpg')} loading="lazy"></picture>`;
+}
+
+function documentTitle(meta) {
+  const title = meta.seo_title || `${meta.title} | Klinner`;
+  if (title.length > 60) throw new Error(`${meta.slug || meta.title}: title is ${title.length} characters`);
+  if ((meta.description || '').length > 155) throw new Error(`${meta.slug || meta.title}: description is ${meta.description.length} characters`);
+  return title;
 }
 
 function renderPairShortcode(t) {
@@ -104,7 +148,7 @@ function mdToHtml(md) {
       out.push(`<li>${inline(esc(m[1]))}</li>`);
     } else if ((m = t.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/))) {
       closePara(); closeList();
-      out.push(`<figure><img src="${m[2]}" alt="${escAttr(m[1])}" loading="lazy"></figure>`);
+      out.push(`<figure><img src="${m[2]}" alt="${escAttr(m[1])}"${whAttr(m[2])} loading="lazy"></figure>`);
     } else {
       closeList();
       para.push(t);
@@ -190,29 +234,34 @@ function nav(active) {
   const blogLink = active === 'blog' ? '<li><a href="/blog/" style="color:var(--teal-dark)">Blog</a></li>' : '<li><a href="/blog/">Blog</a></li>';
   return `  <nav class="site-nav">
     <div class="container nav-inner">
-      <a href="/index.html" class="nav-logo">
-        <picture><source srcset="/klinner-logo.webp" type="image/webp"><img src="/klinner-logo.png" class="logo-img" alt="Klinner Cleaning & Maintenance"></picture>
+      <a href="/" class="nav-logo">
+        <picture><source srcset="/klinner-logo.webp" type="image/webp"><img src="/klinner-logo.png" class="logo-img" alt="Klinner Cleaning & Maintenance" width="66" height="66"></picture>
         <span><span class="logo-brand">Klinner<span>.</span></span><span class="logo-sub">Cleaning & Maintenance</span></span>
       </a>
       <ul class="nav-links">
-        <li><a href="/index.html#services">Services</a></li><li><a href="/index.html#features">About</a></li><li><a href="/our-work.html">Our Work &amp; Pricing</a></li>${blogLink}<li><a href="/index.html#quote">Quote</a></li><li><a href="/index.html#contact-section">Contact</a></li>
+        <li class="has-sub"><a href="/#services" aria-haspopup="true">Services</a><ul class="sub-links"><li><a href="/airbnb-cleaning.html">Airbnb &amp; Short-Term Rentals</a></li><li><a href="/airbnb-cleaning.html#turnovers">Turnovers</a></li><li><a href="/move-in-cleaning.html">Move-In Cleaning</a></li><li><a href="/move-out-cleaning.html">Move-Out Cleaning</a></li><li><a href="/handyman-services.html">Basic Handyman</a></li><li><a href="/deep-cleaning.html">Rental Deep Cleaning</a></li></ul></li><li><a href="/#features">About</a></li><li><a href="/our-work.html">Our Work &amp; Pricing</a></li>${blogLink}<li><a href="/#quote">Quote</a></li><li><a href="/#contact-section">Contact</a></li>
       </ul>
-      <div class="nav-actions"><a href="/index.html#quote" class="btn btn-primary">Get Quote</a></div>
+      <div class="nav-actions"><a href="/#quote" class="btn btn-primary">Get Quote</a></div>
       <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
     <div class="mobile-menu" id="mobileMenu">
-      <a href="/index.html#services">Services</a>
-      <a href="/index.html#features">About</a>
+      <a href="/airbnb-cleaning.html">Airbnb &amp; Short-Term Rentals</a>
+      <a href="/airbnb-cleaning.html#turnovers">Turnovers</a>
+      <a href="/move-in-cleaning.html">Move-In Cleaning</a>
+      <a href="/move-out-cleaning.html">Move-Out Cleaning</a>
+      <a href="/handyman-services.html">Basic Handyman</a>
+      <a href="/deep-cleaning.html">Rental Deep Cleaning</a>
+      <a href="/#features">About</a>
       <a href="/our-work.html">Our Work &amp; Pricing</a>
       <a href="/blog/">Blog</a>
-      <a href="/index.html#quote">Quote</a>
-      <a href="/index.html#contact-section">Contact</a>
-      <div class="mobile-cta"><a href="/index.html#quote" class="btn btn-primary">Get Quote</a></div>
+      <a href="/#quote">Quote</a>
+      <a href="/#contact-section">Contact</a>
+      <div class="mobile-cta"><a href="/#quote" class="btn btn-primary">Get Quote</a></div>
     </div>
   </nav>`;
 }
 
-const FOOTER = `  <footer class="footer"><div class="container"><div class="footer-grid"><div><picture><source srcset="/klinner-logo.webp" type="image/webp"><img src="/klinner-logo.png" class="logo-img" alt="Klinner Cleaning & Maintenance"></picture><p>Nashville's trusted cleaning and maintenance team.</p><p style="margin-top:8px;font-size:.85rem;display:flex;align-items:center;gap:8px"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>Licensed &amp; Insured — $1M General Liability</p></div><div><div class="footer-title">Quick Links</div><ul class="footer-links"><li><a href="/index.html#services">Services</a></li><li><a href="/index.html#features">About Us</a></li><li><a href="/our-work.html">Our Work &amp; Pricing</a></li><li><a href="/blog/">Blog</a></li><li><a href="/index.html#quote">Get a Quote</a></li></ul></div><div><div class="footer-title">Services</div><ul class="footer-links"><li><a href="/airbnb-cleaning.html">Airbnb Cleaning</a></li><li><a href="/move-in-cleaning.html">Move-In Cleaning</a></li><li><a href="/move-out-cleaning.html">Move-Out Cleaning</a></li><li><a href="/deep-cleaning.html">Deep Cleaning</a></li><li><a href="/handyman-services.html">Basic Handyman</a></li></ul></div><div><div class="footer-title">Contact</div><ul class="footer-links"><li><a href="mailto:info@klinnercleaning.com">info@klinnercleaning.com</a></li><li><span>Nashville, TN &amp; Metro Area</span></li></ul></div></div><div class="footer-bottom"><p>&copy; 2026 Klinner Cleaning & Maintenance. All rights reserved.</p><div class="footer-legal"><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Service</a></div></div></div></footer>
+const FOOTER = `  <footer class="footer"><div class="container"><div class="footer-grid"><div><picture><source srcset="/klinner-logo.webp" type="image/webp"><img src="/klinner-logo.png" class="logo-img" alt="Klinner Cleaning & Maintenance" width="66" height="66"></picture><p>Nashville's trusted cleaning and maintenance team.</p><p style="margin-top:8px;font-size:.85rem;display:flex;align-items:center;gap:8px"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>Licensed &amp; Insured — $1M General Liability</p></div><div><div class="footer-title">Quick Links</div><ul class="footer-links"><li><a href="/#services">Services</a></li><li><a href="/#features">About Us</a></li><li><a href="/our-work.html">Our Work &amp; Pricing</a></li><li><a href="/blog/">Blog</a></li><li><a href="/#quote">Get a Quote</a></li></ul></div><div><div class="footer-title">Services</div><ul class="footer-links"><li><a href="/airbnb-cleaning.html">Airbnb turnover cleaning in Nashville</a></li><li><a href="/airbnb-cleaning.html#turnovers">Turnover cleaning for hosts</a></li><li><a href="/move-in-cleaning.html">Move-in cleaning in Nashville</a></li><li><a href="/move-out-cleaning.html">Move-out cleaning in Nashville</a></li><li><a href="/handyman-services.html">Basic handyman services in Nashville</a></li><li><a href="/deep-cleaning.html">Deep cleaning for Nashville rentals</a></li></ul></div><div><div class="footer-title">Contact</div><ul class="footer-links"><li><a href="tel:+16153798839">+1-615-379-8839</a></li><li><a href="mailto:info@klinnercleaning.com">info@klinnercleaning.com</a></li><li><span>Nashville, TN</span></li></ul></div></div><div class="footer-bottom"><p>&copy; 2026 Klinner Cleaning & Maintenance. All rights reserved.</p><div class="footer-legal"><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Service</a></div></div></div></footer>
   <script src="/nav-menu.js" defer></script>
   <script>
     if ('serviceWorker' in navigator) {
@@ -223,6 +272,22 @@ const FOOTER = `  <footer class="footer"><div class="container"><div class="foot
 
 /* ---------- post page ---------- */
 const BUSINESS_ID = `${SITE}/#business`;
+const AREAS = ['Nashville, TN','Franklin, TN','Brentwood, TN','Belle Meade, TN','Green Hills, TN','West Meade, TN','Forest Hills, TN','Germantown, TN','Hermitage, TN','Mount Juliet, TN','Murfreesboro, TN','Downtown Nashville, TN','The Gulch, Nashville, TN','12 South, Nashville, TN'];
+
+function businessNode() {
+  return {
+    '@type': ['CleaningService', 'LocalBusiness'],
+    '@id': BUSINESS_ID,
+    name: 'Klinner Cleaning & Maintenance',
+    telephone: '+1-615-379-8839',
+    email: 'info@klinnercleaning.com',
+    url: `${SITE}/`,
+    image: `${SITE}/klinner-logo.png`,
+    address: { '@type': 'PostalAddress', addressLocality: 'Nashville', addressRegion: 'TN', postalCode: '37201', addressCountry: 'US' },
+    areaServed: AREAS,
+    logo: { '@type': 'ImageObject', url: `${SITE}/klinner-logo.png` }
+  };
+}
 
 function lastMod(meta) {
   return meta.updated && meta.updated > meta.date ? meta.updated : meta.date;
@@ -231,19 +296,28 @@ function lastMod(meta) {
 function articleSchema(meta, url, image) {
   return {
     '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: meta.title,
-    description: meta.description,
-    image,
-    datePublished: meta.date,
-    dateModified: lastMod(meta),
-    mainEntityOfPage: url,
-    author: { '@type': 'Organization', name: 'Klinner Cleaning & Maintenance', url: SITE },
-    publisher: {
-      '@type': 'Organization',
-      name: 'Klinner Cleaning & Maintenance',
-      logo: { '@type': 'ImageObject', url: `${SITE}/klinner-logo.png` }
-    }
+    '@graph': [
+      {
+        '@type': 'Article',
+        headline: meta.title,
+        description: meta.description,
+        image,
+        datePublished: meta.date,
+        dateModified: lastMod(meta),
+        mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+        author: { '@id': BUSINESS_ID },
+        publisher: { '@id': BUSINESS_ID }
+      },
+      businessNode(),
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+          { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE}/blog/` },
+          { '@type': 'ListItem', position: 3, name: meta.title, item: url }
+        ]
+      }
+    ]
   };
 }
 
@@ -252,7 +326,7 @@ function blogPostingSchema(meta, url, image) {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'BlogPosting',
+        '@type': ['BlogPosting', 'Article'],
         '@id': `${url}#article`,
         headline: meta.title,
         description: meta.description,
@@ -263,14 +337,7 @@ function blogPostingSchema(meta, url, image) {
         author: { '@id': BUSINESS_ID },
         publisher: { '@id': BUSINESS_ID }
       },
-      {
-        '@type': ['HouseCleaningService', 'LocalBusiness'],
-        '@id': BUSINESS_ID,
-        name: 'Klinner Cleaning & Maintenance',
-        telephone: '+1-615-379-8839',
-        url: SITE,
-        logo: { '@type': 'ImageObject', url: `${SITE}/klinner-logo.png` }
-      },
+      businessNode(),
       {
         '@type': 'BreadcrumbList',
         '@id': `${url}#breadcrumb`,
@@ -292,8 +359,9 @@ function renderPost(post) {
     ? blogPostingSchema(meta, url, image)
     : articleSchema(meta, url, image));
 
+  const pageTitle = documentTitle(meta);
   const featured = meta.image
-    ? `  <div class="container"><div class="post-featured"><img src="${escAttr(meta.image)}" alt="${escAttr(meta.image_alt || meta.title)}">${meta.image_caption ? `<div style="background:var(--off-white);color:var(--gray-600);font-size:.8rem;line-height:1.4;padding:9px 14px">${esc(meta.image_caption)}</div>` : ''}</div></div>\n`
+    ? `  <div class="container"><div class="post-featured"><img src="${escAttr(meta.image)}" alt="${escAttr(meta.image_alt || meta.title)}"${whAttr(meta.image)} fetchpriority="high">${meta.image_caption ? `<div style="background:var(--off-white);color:var(--gray-600);font-size:.8rem;line-height:1.4;padding:9px 14px">${esc(meta.image_caption)}</div>` : ''}</div></div>\n`
     : '';
 
   return `<!DOCTYPE html>
@@ -302,17 +370,17 @@ function renderPost(post) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="${escAttr(meta.description)}">
-  <title>${esc(meta.seo_title || meta.title)} | Klinner Cleaning</title>
+  <title>${esc(pageTitle)}</title>
 ${meta.keywords ? `  <meta name="keywords" content="${escAttr(meta.keywords)}">\n` : ''}  <link rel="canonical" href="${url}">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Klinner Cleaning &amp; Maintenance">
-  <meta property="og:title" content="${escAttr(meta.title)}">
+  <meta property="og:title" content="${escAttr(pageTitle)}">
   <meta property="og:description" content="${escAttr(meta.description)}">
   <meta property="og:url" content="${url}">
   <meta property="og:image" content="${escAttr(image)}">
   <meta property="article:published_time" content="${meta.date}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="${escAttr(meta.title)}">
+  <meta name="twitter:title" content="${escAttr(pageTitle)}">
   <meta name="twitter:description" content="${escAttr(meta.description)}">
   <meta name="twitter:image" content="${escAttr(image)}">
 ${HEAD_COMMON}
@@ -326,7 +394,7 @@ ${nav('blog')}
   <header class="blog-hero">
     <div class="container">
       <div class="post-wrap">
-        <div class="breadcrumb"><a href="/index.html">Home</a><span>/</span><a href="/blog/">Blog</a><span>/</span><span>${esc(meta.title)}</span></div>
+        <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog/">Blog</a><span>/</span><span>${esc(meta.title)}</span></div>
         <h1>${esc(meta.title)}</h1>
         <p class="post-meta">Published ${prettyDate(meta.date)} · Klinner Cleaning &amp; Maintenance</p>
       </div>
@@ -340,8 +408,8 @@ ${mdToHtml(post.body)}
     </div>
     <section class="cta-band" style="margin-top:70px">
       <div class="container">
-        <h2 class="section-title">Need reliable cleaning in Nashville?</h2>
-        <p class="section-copy">Tell us about your home or rental property. We will respond with a custom quote.</p>
+        <h2 class="section-title">Need a Nashville rental cleaned?</h2>
+        <p class="section-copy">Tell us about the rental. We handle <a href="/airbnb-cleaning.html">Airbnb turnover cleaning</a>, <a href="/airbnb-cleaning.html#turnovers">turnovers</a>, <a href="/move-in-cleaning.html">move-in cleaning</a>, <a href="/move-out-cleaning.html">move-out cleaning</a>, and <a href="/handyman-services.html">basic handyman</a>.</p>
         <a href="/index.html#quote" class="btn btn-primary">Request Free Quote</a>
       </div>
     </section>
@@ -354,9 +422,9 @@ ${FOOTER}
 
 /* ---------- index page ---------- */
 function renderIndex(posts) {
-  const cards = posts.map((p) => {
+  const cards = posts.map((p, i) => {
     const thumb = p.meta.image
-      ? `          <div class="thumb"><img src="${escAttr(p.meta.image)}" alt="${escAttr(p.meta.title)}" loading="lazy"></div>\n`
+      ? `          <div class="thumb"><img src="${escAttr(p.meta.image)}" alt="${escAttr(p.meta.image_alt || p.meta.title)}"${whAttr(p.meta.image)}${i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}></div>\n`
       : '';
     return `        <a class="blog-card" href="/blog/${p.meta.slug}/">
 ${thumb}          <div class="card-body">
@@ -373,30 +441,45 @@ ${thumb}          <div class="card-body">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Cleaning tips, Airbnb turnover guides and home care advice for Nashville homeowners and short-term rental hosts, from the Klinner Cleaning team.">
-  <title>Cleaning Tips &amp; Airbnb Host Guides | Klinner Cleaning Blog</title>
+  <meta name="description" content="Airbnb turnover, move-in, and move-out guides for Nashville hosts and property managers from Klinner Cleaning.">
+  <title>Nashville Host Cleaning Guides | Klinner</title>
   <link rel="canonical" href="${SITE}/blog/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Klinner Cleaning &amp; Maintenance">
-  <meta property="og:title" content="Cleaning Tips &amp; Airbnb Host Guides | Klinner Cleaning Blog">
-  <meta property="og:description" content="Cleaning tips, Airbnb turnover guides and home care advice for Nashville homeowners and short-term rental hosts.">
+  <meta property="og:title" content="Nashville Host Cleaning Guides | Klinner">
+  <meta property="og:description" content="Airbnb turnover, move-in, and move-out guides for Nashville hosts and property managers from Klinner Cleaning.">
   <meta property="og:url" content="${SITE}/blog/">
   <meta property="og:image" content="${SITE}/og-image.jpg?v=2">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Cleaning Tips &amp; Airbnb Host Guides | Klinner Cleaning Blog">
-  <meta name="twitter:description" content="Cleaning tips and Airbnb turnover guides for Nashville hosts.">
+  <meta name="twitter:title" content="Nashville Host Cleaning Guides | Klinner">
+  <meta name="twitter:description" content="Airbnb turnover, move-in, and move-out guides for Nashville hosts and property managers from Klinner Cleaning.">
   <meta name="twitter:image" content="${SITE}/og-image.jpg?v=2">
 ${HEAD_COMMON}
 ${BLOG_CSS}
+  <script type="application/ld+json">
+  ${JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      businessNode(),
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+          { '@type': 'ListItem', position: 2, name: 'Nashville Host Cleaning Guides', item: `${SITE}/blog/` }
+        ]
+      }
+    ]
+  })}
+  </script>
 </head>
 <body>
 ${nav('blog')}
   <header class="blog-hero">
     <div class="container">
-      <div class="breadcrumb"><a href="/index.html">Home</a><span>/</span><span>Blog</span></div>
+      <div class="breadcrumb"><a href="/">Home</a><span>/</span><span>Blog</span></div>
       <span class="eyebrow">Klinner Blog</span>
-      <h1>Cleaning Tips &amp; Host Guides</h1>
-      <p class="post-meta" style="max-width:640px">Practical cleaning advice for Nashville homeowners and short-term rental hosts — from the team that cleans them every day.</p>
+      <h1>Nashville Host Cleaning Guides</h1>
+      <p class="post-meta" style="max-width:640px">Practical cleaning guides for Nashville hosts and property managers — turnovers, move-in, and move-out.</p>
 ${posts.some((p) => p.meta.slug === 'nashville-holiday-airbnb-turnover-guide') ? `      <p class="post-meta" style="max-width:720px;margin-top:16px"><a href="/blog/nashville-holiday-airbnb-turnover-guide/" style="color:#fff;font-weight:700;text-decoration:underline">Nashville Airbnb turnover cleaning</a> — the holiday turnover guide for short-term rental hosts.</p>\n` : ''}
     </div>
   </header>
@@ -410,8 +493,8 @@ ${cards}
     </section>
     <section class="cta-band">
       <div class="container">
-        <h2 class="section-title">Need reliable cleaning in Nashville?</h2>
-        <p class="section-copy">Tell us about your home or rental property. We will respond with a custom quote.</p>
+        <h2 class="section-title">Need a Nashville rental cleaned?</h2>
+        <p class="section-copy">Tell us about the rental. We handle <a href="/airbnb-cleaning.html">Airbnb turnover cleaning</a>, <a href="/airbnb-cleaning.html#turnovers">turnovers</a>, <a href="/move-in-cleaning.html">move-in cleaning</a>, <a href="/move-out-cleaning.html">move-out cleaning</a>, and <a href="/handyman-services.html">basic handyman</a>.</p>
         <a href="/index.html#quote" class="btn btn-primary">Request Free Quote</a>
       </div>
     </section>

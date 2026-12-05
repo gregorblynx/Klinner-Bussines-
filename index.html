@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="google-site-verification" content="LNGcATtK0ks47JyDxgGTv0sealLAEy-oJYMKUWl-znw" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Professional house cleaning in Nashville, TN. Airbnb cleaning, deep cleaning, move-in/out and handyman services. Request a free quote today.">
-  <title>House Cleaning Services in Nashville, TN | Klinner Cleaning</title>
+  <meta name="description" content="Airbnb turnover, move-in/move-out, and basic handyman for Nashville hosts and property managers. Request a free quote.">
+  <title>Short-Term Rental Cleaning Nashville | Klinner</title>
   <link rel="icon" type="image/png" href="favicon Klinner.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
@@ -20,18 +20,18 @@
   <!-- Open Graph -->
   <meta property="og:type"        content="website">
   <meta property="og:site_name"   content="Klinner Cleaning &amp; Maintenance">
-  <meta property="og:title"       content="House Cleaning Services in Nashville, TN | Klinner Cleaning">
-  <meta property="og:description" content="Professional house cleaning in Nashville, TN. Airbnb cleaning, deep cleaning, move-in/out and handyman services. Request a free quote today.">
+  <meta property="og:title"       content="Short-Term Rental Cleaning Nashville | Klinner">
+  <meta property="og:description" content="Airbnb turnover, move-in/move-out, and basic handyman for Nashville hosts and property managers. Request a free quote.">
   <meta property="og:url"         content="https://klinnercleaning.com/">
   <meta property="og:image"       content="https://klinnercleaning.com/og-image.jpg?v=2">
   <meta property="og:image:width"  content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt"   content="Klinner Cleaning &amp; Maintenance — Nashville House Cleaning">
+  <meta property="og:image:alt"   content="Klinner Cleaning &amp; Maintenance — short-term rental cleaning in Nashville">
 
   <!-- Twitter Card -->
   <meta name="twitter:card"        content="summary_large_image">
-  <meta name="twitter:title"       content="House Cleaning Services in Nashville, TN | Klinner Cleaning">
-  <meta name="twitter:description" content="Professional house cleaning in Nashville, TN. Airbnb cleaning, deep cleaning, move-in/out &amp; handyman services.">
+  <meta name="twitter:title"       content="Short-Term Rental Cleaning Nashville | Klinner">
+  <meta name="twitter:description" content="Airbnb turnover, move-in/move-out, and basic handyman for Nashville hosts and property managers. Request a free quote.">
   <meta name="twitter:image"       content="https://klinnercleaning.com/og-image.jpg?v=2">
   <meta name="twitter:image:alt"   content="Klinner Cleaning &amp; Maintenance — Nashville, TN">
 
@@ -49,7 +49,7 @@
       --navy-dark: #132354;
       --navy-light:#253d8a;
       --teal:      #2ABFBF;
-      --teal-dark: #1fa8a8;
+      --teal-dark: #0c6a6a;
       --teal-light:#4fd1d1;
       --white:     #ffffff;
       --off-white: #f8faff;
@@ -94,7 +94,7 @@
       font-weight: 600;
       letter-spacing: .12em;
       text-transform: uppercase;
-      color: var(--teal);
+      color: #0c6a6a;
       background: rgba(42,191,191,.1);
       padding: 5px 14px;
       border-radius: 100px;
@@ -128,12 +128,12 @@
       white-space: nowrap;
     }
     .btn-primary {
-      background: var(--teal);
-      color: var(--white);
-      box-shadow: 0 4px 20px rgba(42,191,191,.4);
+      background: #0f7676;
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(15,118,118,.4);
     }
     .btn-primary:hover {
-      background: var(--teal-dark);
+      background: #0b5e5e;
       transform: translateY(-2px);
       box-shadow: 0 8px 28px rgba(42,191,191,.5);
     }
@@ -263,6 +263,29 @@
       background: rgba(42,191,191,.12);
       color: var(--teal);
     }
+    .nav-links .has-sub { position: relative; }
+    .nav-links .sub-links {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 280px;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: var(--shadow-lg);
+      padding: 8px;
+      z-index: 40;
+    }
+    .nav-links .has-sub:hover .sub-links,
+    .nav-links .has-sub:focus-within .sub-links { display: block; }
+    .nav-links .sub-links a,
+    #navbar.scrolled .nav-links .sub-links a,
+    #navbar:not(.scrolled) .nav-links .sub-links a {
+      color: var(--navy);
+      display: block;
+      border-radius: 10px;
+    }
+    .nav-links .sub-links a:hover { background: var(--gray-100); color: #0c6a6a; }
     .nav-cta {
       display: flex;
       align-items: center;
@@ -528,6 +551,7 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 24px;
     }
+    .service-crosslinks a { color: #0c6a6a; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
     .service-card {
       display: block;
       background: var(--navy-dark);
@@ -1302,7 +1326,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: .1em;
-      color: rgba(255,255,255,.4);
+      color: rgba(255,255,255,.86);
       margin-bottom: 20px;
     }
     .footer-links { display: flex; flex-direction: column; gap: 10px; }
@@ -1344,16 +1368,16 @@
     }
     .footer-copy {
       font-size: .82rem;
-      color: rgba(255,255,255,.35);
+      color: rgba(255,255,255,.86);
     }
-    .footer-copy span { color: var(--teal); }
+    .footer-copy span { color: #bff7f7; }
     .footer-legal {
       display: flex;
       gap: 20px;
     }
     .footer-legal a {
       font-size: .82rem;
-      color: rgba(255,255,255,.35);
+      color: rgba(255,255,255,.86);
       transition: var(--transition);
     }
     .footer-legal a:hover { color: rgba(255,255,255,.7); }
@@ -1451,7 +1475,7 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "HouseCleaningService",
+    "@type": ["CleaningService", "LocalBusiness"],
     "@id": "https://klinnercleaning.com/#business",
     "name": "Klinner Cleaning & Maintenance",
     "image": "https://klinnercleaning.com/klinner-logo.png",
@@ -1480,13 +1504,14 @@
     ],
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
-      "name": "Cleaning Services",
+      "name": "Cleaning and handyman services",
       "itemListElement": [
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Airbnb Cleaning" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Deep Cleaning" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Move-In Cleaning" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Move-Out Cleaning" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Basic Handyman" } }
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Airbnb and Short-Term Rental Cleaning", "serviceType": "Short-term rental cleaning", "url": "https://klinnercleaning.com/airbnb-cleaning.html" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Turnover Cleaning", "serviceType": "Turnover cleaning", "url": "https://klinnercleaning.com/airbnb-cleaning.html#turnovers" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Move-In Cleaning", "serviceType": "Move-in cleaning", "url": "https://klinnercleaning.com/move-in-cleaning.html" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Move-Out Cleaning", "serviceType": "Move-out cleaning", "url": "https://klinnercleaning.com/move-out-cleaning.html" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Basic Handyman", "serviceType": "Basic handyman services", "url": "https://klinnercleaning.com/handyman-services.html" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Deep Cleaning", "serviceType": "Deep cleaning for rentals", "url": "https://klinnercleaning.com/deep-cleaning.html" } }
       ]
     },
     "sameAs": [
@@ -1510,7 +1535,7 @@
         <a href="#hero" class="nav-logo">
           <picture>
             <source srcset="klinner-logo.webp" type="image/webp">
-            <img src="klinner-logo.png" class="logo-img" alt="Klinner Cleaning & Maintenance">
+            <img width="512" height="512" src="klinner-logo.png" class="logo-img" alt="Klinner Cleaning & Maintenance">
           </picture>
           <div class="logo-text-mark">
             <span class="logo-brand">Klinner<span>.</span></span>
@@ -1520,7 +1545,17 @@
 
         <!-- Desktop nav -->
         <ul class="nav-links">
-          <li><a href="#services">Services</a></li>
+          <li class="has-sub">
+            <a href="#services" aria-haspopup="true">Services</a>
+            <ul class="sub-links">
+              <li><a href="airbnb-cleaning.html">Airbnb &amp; Short-Term Rentals</a></li>
+              <li><a href="airbnb-cleaning.html#turnovers">Turnovers</a></li>
+              <li><a href="move-in-cleaning.html">Move-In Cleaning</a></li>
+              <li><a href="move-out-cleaning.html">Move-Out Cleaning</a></li>
+              <li><a href="handyman-services.html">Basic Handyman</a></li>
+              <li><a href="deep-cleaning.html">Rental Deep Cleaning</a></li>
+            </ul>
+          </li>
           <li><a href="#features">About</a></li>
           <li><a href="/our-work.html">Our Work &amp; Pricing</a></li>
           <li><a href="/blog/">Blog</a></li>
@@ -1544,7 +1579,12 @@
 
     <!-- Mobile menu -->
     <div class="mobile-menu" id="mobileMenu">
-      <a href="#services" class="mobile-link">Services</a>
+      <a href="airbnb-cleaning.html" class="mobile-link">Airbnb &amp; Short-Term Rentals</a>
+      <a href="airbnb-cleaning.html#turnovers" class="mobile-link">Turnovers</a>
+      <a href="move-in-cleaning.html" class="mobile-link">Move-In Cleaning</a>
+      <a href="move-out-cleaning.html" class="mobile-link">Move-Out Cleaning</a>
+      <a href="handyman-services.html" class="mobile-link">Basic Handyman</a>
+      <a href="deep-cleaning.html" class="mobile-link">Rental Deep Cleaning</a>
       <a href="#features" class="mobile-link">About Us</a>
       <a href="/our-work.html" class="mobile-link">Our Work &amp; Pricing</a>
       <a href="#testimonials" class="mobile-link">Reviews</a>
@@ -1570,13 +1610,12 @@
         </div>
 
         <h1 class="hero-title">
-          <span class="sr-only">Professional House Cleaning Services in Nashville, TN — </span>A Spotlessly<br>
-          <span>Clean Home</span><br>
-          Starts Here.
+          Short-Term Rental<br>
+          <span>Cleaning Nashville</span>
         </h1>
 
         <p class="hero-subtitle">
-          Professional residential and Airbnb cleaning, deep cleaning, move-in/out services, and minor handyman repairs — all across Nashville and the surrounding metro area.
+          Airbnb turnover cleaning, move-in and move-out cleaning, and basic handyman for hosts and property managers across Nashville and the metro area.
         </p>
 
         <div class="hero-actions">
@@ -1597,7 +1636,7 @@
           </div>
           <div class="hero-trust-item">
             <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            5-Star Rated
+            Hosts &amp; Managers
           </div>
           <div class="hero-trust-item">
             <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
@@ -1620,16 +1659,16 @@
             <div class="hero-stat-label">Nashville Service</div>
           </div>
           <div class="hero-stat">
-            <div class="hero-stat-number">5★</div>
-            <div class="hero-stat-label">Average Rating</div>
+            <div class="hero-stat-number">4</div>
+            <div class="hero-stat-label">Core Services</div>
           </div>
           <div class="hero-stat">
-            <div class="hero-stat-number">6</div>
-            <div class="hero-stat-label">Metro Cities</div>
+            <div class="hero-stat-number">Metro</div>
+            <div class="hero-stat-label">Nashville Areas</div>
           </div>
           <div class="hero-stat">
-            <div class="hero-stat-number">100%</div>
-            <div class="hero-stat-label">Satisfaction</div>
+            <div class="hero-stat-number">Quote</div>
+            <div class="hero-stat-label">Free Estimates</div>
           </div>
         </div>
       </div>
@@ -1641,8 +1680,8 @@
     <div class="container">
       <div class="section-header reveal">
         <span class="section-tag">What We Offer</span>
-        <h2 class="section-title">Professional Cleaning<br>Services for Every Need</h2>
-        <p class="section-subtitle">From Airbnb turnovers to deep cleans, we take care of your space so you can focus on what matters most.</p>
+        <h2 class="section-title">Cleaning and Handyman<br>for Nashville Rentals</h2>
+        <p class="section-subtitle">Airbnb turnovers, move-in and move-out cleaning, and basic handyman for hosts and property managers.</p>
       </div>
 
       <div class="services-grid">
@@ -1652,8 +1691,21 @@
           <div class="service-icon-wrap">
             <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
           </div>
-          <h3 class="service-name">Airbnb Cleaning</h3>
-          <p class="service-desc">Fast, reliable turnover cleaning between guests. We make your short-term rental guest-ready — spotless, fresh, and stocked.</p>
+          <h3 class="service-name">Airbnb &amp; Short-Term Rentals</h3>
+          <p class="service-desc">Turnover cleaning between guests. Kitchens, bathrooms, linens, and the details that make a short-term rental guest-ready.</p>
+          <span class="service-link">
+            View Service Page
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </span>
+        </a>
+
+        <a href="airbnb-cleaning.html#turnovers" class="service-card reveal delay-2" aria-label="View turnover cleaning">
+          <div class="service-card-bg" style="background-image:url('servicios/airbnb-cleaning-gallery/airbnb-05.webp?v=20260630c')"></div>
+          <div class="service-icon-wrap">
+            <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 12h18"/><path d="M12 3v18"/><circle cx="12" cy="12" r="9"/></svg>
+          </div>
+          <h3 class="service-name">Turnovers</h3>
+          <p class="service-desc">Reset a rental between guests or residents. We work the turnover window so the next arrival walks into a ready property.</p>
           <span class="service-link">
             View Service Page
             <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -1667,7 +1719,7 @@
             <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 10V6a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h7"/><path d="M16 2v4M8 2v4M3 10h18"/><circle cx="18" cy="18" r="4"/><path d="M18 16v2l1 1"/></svg>
           </div>
           <h3 class="service-name">Move-In Cleaning</h3>
-          <p class="service-desc">Start fresh in your new home. Our deep move-in clean tackles every corner before you settle in — guaranteed spotless.</p>
+          <p class="service-desc">Prepare a rental before the next resident arrives. Kitchens, bathrooms, and floors are cleaned before boxes come in.</p>
           <span class="service-link">
             View Service Page
             <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -1681,7 +1733,7 @@
             <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 12H3l9-9 9 9h-2"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/><path d="M10 12H8v4h8v-4h-2"/></svg>
           </div>
           <h3 class="service-name">Move-Out Cleaning</h3>
-          <p class="service-desc">Leave your old place in perfect condition. We help you get your security deposit back with a thorough top-to-bottom clean.</p>
+          <p class="service-desc">Final clean for hosts and property managers. Kitchens, bathrooms, and floors are reset before inspection or the next turn.</p>
           <span class="service-link">
             View Service Page
             <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -1695,7 +1747,7 @@
             <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
           </div>
           <h3 class="service-name">Deep Cleaning</h3>
-          <p class="service-desc">Our most thorough service — inside appliances, baseboards, grout, window tracks, and every hard-to-reach area.</p>
+          <p class="service-desc">A detailed reset for rentals: appliance exteriors, baseboards, grout, and the spots a standard turnover can miss.</p>
           <span class="service-link">
             View Service Page
             <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -1709,13 +1761,14 @@
             <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
           </div>
           <h3 class="service-name">Basic Handyman</h3>
-          <p class="service-desc">Minor repairs, fixture replacements, caulking, touch-up painting, and small maintenance tasks — one call, all handled.</p>
+          <p class="service-desc">Minor repairs, fixture replacements, caulking, touch-up painting, and small maintenance tasks during a rental turnover.</p>
           <span class="service-link">
             View Service Page
             <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </span>
         </a>
       </div>
+      <p class="section-subtitle service-crosslinks" style="margin:28px auto 0">Read the <a href="/blog/">Nashville host cleaning guides</a>, compare <a href="/our-work.html">Nashville rental cleaning prices</a>, or open <a href="airbnb-cleaning.html">Airbnb turnover cleaning</a>, <a href="airbnb-cleaning.html#turnovers">turnover cleaning</a>, <a href="move-in-cleaning.html">move-in cleaning</a>, <a href="move-out-cleaning.html">move-out cleaning</a>, and <a href="handyman-services.html">basic handyman services</a>.</p>
     </div>
   </section>
 
@@ -1728,15 +1781,15 @@
           <div class="features-image-wrap">
             <picture>
               <source srcset="klinner-about.webp" type="image/webp">
-              <img src="klinner-about.jpg" alt="Klinner Cleaning team member cleaning a Nashville home interior" loading="lazy">
+              <img width="1600" height="900" src="klinner-about.jpg" alt="Klinner team member cleaning a Nashville rental interior" loading="lazy">
             </picture>
             <div class="features-image-badge">
               <div class="badge-icon">
                 <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
               </div>
               <div>
-                <div class="badge-text-big">5.0</div>
-                <div class="badge-text-small">Average Rating</div>
+                <div class="badge-text-big">Local</div>
+                <div class="badge-text-small">Nashville Team</div>
               </div>
             </div>
             <div class="features-image-badge2">
@@ -1749,8 +1802,8 @@
         <!-- Content column -->
         <div class="reveal-right">
           <span class="section-tag">Why Choose Us</span>
-          <h2 class="section-title">Nashville's Most Trusted Cleaning Team</h2>
-          <p class="section-subtitle">We're not just cleaners — we're the people who care about your home as much as you do.</p>
+          <h2 class="section-title">Nashville's Rental Cleaning Team</h2>
+          <p class="section-subtitle">Turnovers, move-in and move-out cleaning, and basic handyman for hosts and property managers.</p>
 
           <div class="features-grid">
             <div class="feature-item">
@@ -1759,7 +1812,7 @@
               </div>
               <div>
                 <div class="feature-title">Trusted Local Cleaners</div>
-                <p class="feature-text">Background-checked and fully insured team dedicated to your home's care and safety.</p>
+                <p class="feature-text">A Nashville team focused on rental turnovers, guest-ready detail, and basic handyman between stays.</p>
               </div>
             </div>
 
@@ -1768,8 +1821,8 @@
                 <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2zM22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
               </div>
               <div>
-                <div class="feature-title">Satisfaction Guaranteed</div>
-                <p class="feature-text">Not happy? We come back and make it right — no questions asked.</p>
+                <div class="feature-title">Scope Confirmed First</div>
+                <p class="feature-text">We confirm the rooms, timing, and price in your quote before the visit.</p>
               </div>
             </div>
 
@@ -1788,8 +1841,8 @@
                 <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
               </div>
               <div>
-                <div class="feature-title">Always On Time</div>
-                <p class="feature-text">We show up when we say we will — every single time, no excuses.</p>
+                <div class="feature-title">Scheduled Windows</div>
+                <p class="feature-text">Share the checkout and check-in times and we confirm the cleaning window.</p>
               </div>
             </div>
           </div>
@@ -1808,7 +1861,7 @@
       <div class="section-header reveal">
         <span class="section-tag">How It Works</span>
         <h2 class="section-title" style="color:var(--white)">Booking is Simple &amp; Fast</h2>
-        <p class="section-subtitle" style="color:rgba(255,255,255,.6);margin:0 auto">From request to a sparkling clean home in just a few easy steps.</p>
+        <p class="section-subtitle" style="color:rgba(255,255,255,.6);margin:0 auto">From request to a guest-ready rental in a few steps.</p>
       </div>
 
       <div class="process-steps">
@@ -1820,17 +1873,17 @@
         <div class="process-step reveal delay-2">
           <div class="step-num">2</div>
           <div class="step-title">Get a Custom Quote</div>
-          <p class="step-text">We tailor pricing to your space and service needs — no hidden fees, ever.</p>
+          <p class="step-text">We price the visit from the size, condition, and service you describe, then confirm it in the quote.</p>
         </div>
         <div class="process-step reveal delay-3">
           <div class="step-num">3</div>
           <div class="step-title">We Come to You</div>
-          <p class="step-text">Our team arrives on time, fully equipped with professional-grade eco-friendly supplies.</p>
+          <p class="step-text">The team arrives in the confirmed window with what the turnover needs.</p>
         </div>
         <div class="process-step reveal delay-4">
           <div class="step-num">4</div>
-          <div class="step-title">Enjoy Your Clean Home</div>
-          <p class="step-text">Relax and enjoy a spotlessly clean space. 100% satisfaction or we come back free.</p>
+          <div class="step-title">Ready for the Next Arrival</div>
+          <p class="step-text">The rental is reset for the next guest, resident, or inspection.</p>
         </div>
       </div>
     </div>
@@ -1841,43 +1894,43 @@
     <div class="container">
       <div class="section-header reveal">
         <span class="section-tag">Our Work</span>
-        <h2 class="section-title">Clean Homes, Happy Clients</h2>
-        <p class="section-subtitle">A look at the spaces we've transformed across Nashville and the metro area.</p>
+        <h2 class="section-title">Rentals Reset for the Next Guest</h2>
+        <p class="section-subtitle">A look at turnovers and rental cleans across Nashville and the metro area.</p>
       </div>
 
       <div class="gallery-grid">
         <div class="gallery-item reveal delay-1">
           <picture>
             <source srcset="gallery-men-cleaning.webp?v=20260709" type="image/webp">
-            <img src="gallery-men-cleaning.jpg?v=20260709" alt="Styled living room cleaned and staged by Klinner Cleaning & Maintenance in Nashville, TN" loading="lazy">
+            <img width="1200" height="1600" src="gallery-men-cleaning.jpg?v=20260709" alt="Styled living room cleaned and staged by Klinner Cleaning & Maintenance in Nashville, TN" loading="lazy">
           </picture>
           <div class="gallery-overlay"><span class="gallery-label">Styled Living Space</span></div>
         </div>
         <div class="gallery-item reveal delay-2">
           <picture>
             <source srcset="gallery-bathroom.webp?v=20261116" type="image/webp">
-            <img src="gallery-bathroom.jpg?v=20261116" alt="Spotless bathroom after Klinner deep cleaning service in Nashville" loading="lazy">
+            <img width="1200" height="1600" src="gallery-bathroom.jpg?v=20261116" alt="Spotless bathroom after Klinner deep cleaning service in Nashville" loading="lazy">
           </picture>
           <div class="gallery-overlay"><span class="gallery-label">Spotless Bathroom</span></div>
         </div>
         <div class="gallery-item reveal delay-3">
           <picture>
             <source srcset="gallery-kitchen.webp?v=20260709" type="image/webp">
-            <img src="gallery-kitchen.jpg?v=20260709" alt="Deep kitchen cleaning result by Klinner Cleaning & Maintenance in Nashville" loading="lazy">
+            <img width="1200" height="1600" src="gallery-kitchen.jpg?v=20260709" alt="Deep kitchen cleaning result by Klinner Cleaning & Maintenance in Nashville" loading="lazy">
           </picture>
           <div class="gallery-overlay"><span class="gallery-label">Deep Kitchen Clean</span></div>
         </div>
         <div class="gallery-item reveal delay-4">
           <picture>
             <source srcset="gallery-bedroom.webp?v=20261116" type="image/webp">
-            <img src="gallery-bedroom.jpg?v=20261116" alt="Professional bedroom cleaning service in Nashville, TN by Klinner" loading="lazy">
+            <img width="1200" height="1600" src="gallery-bedroom.jpg?v=20261116" alt="Professional bedroom cleaning service in Nashville, TN by Klinner" loading="lazy">
           </picture>
           <div class="gallery-overlay"><span class="gallery-label">Bedroom Service</span></div>
         </div>
         <div class="gallery-item reveal delay-5">
           <picture>
             <source srcset="gallery-living-room.webp?v=20261116" type="image/webp">
-            <img src="gallery-living-room.jpg?v=20261116" alt="Living room cleaning service in Nashville by Klinner Cleaning & Maintenance" loading="lazy">
+            <img width="1200" height="1600" src="gallery-living-room.jpg?v=20261116" alt="Living room cleaning service in Nashville by Klinner Cleaning & Maintenance" loading="lazy">
           </picture>
           <div class="gallery-overlay"><span class="gallery-label">Living Room Cleaning</span></div>
         </div>
@@ -1901,7 +1954,7 @@
         <div class="ba-card reveal delay-1">
           <picture>
             <source srcset="klinner-ad-bano.webp" type="image/webp">
-            <img src="klinner-ad-bano.jpg" alt="Bathroom before and after professional deep cleaning by Klinner in Nashville, TN" loading="lazy">
+            <img width="1086" height="1338" src="klinner-ad-bano.jpg" alt="Bathroom before and after professional deep cleaning by Klinner in Nashville, TN" loading="lazy">
           </picture>
           <div class="ba-badge">
             <div class="ba-badge-icon">
@@ -1914,7 +1967,7 @@
         <div class="ba-card reveal delay-2">
           <picture>
             <source srcset="servicios/airbnb-cleaning-gallery/airbnb-07.webp?v=20260630c" type="image/webp">
-            <img src="servicios/airbnb-cleaning-gallery/airbnb-07.jpg?v=20260630c" alt="Bedroom before and after house cleaning service by Klinner in Nashville" loading="lazy">
+            <img width="1086" height="1288" src="servicios/airbnb-cleaning-gallery/airbnb-07.jpg?v=20260630c" alt="Bedroom before and after an Airbnb turnover by Klinner in Nashville" loading="lazy">
           </picture>
           <div class="ba-badge">
             <div class="ba-badge-icon">
@@ -1927,7 +1980,7 @@
         <div class="ba-card reveal delay-3">
           <picture>
             <source srcset="klinner-ad-cocina.webp" type="image/webp">
-            <img src="klinner-ad-cocina.jpg" alt="Kitchen before and after deep cleaning by Klinner Cleaning & Maintenance in Nashville" loading="lazy">
+            <img width="1122" height="1294" src="klinner-ad-cocina.jpg" alt="Kitchen before and after deep cleaning by Klinner Cleaning & Maintenance in Nashville" loading="lazy">
           </picture>
           <div class="ba-badge">
             <div class="ba-badge-icon">
@@ -2011,10 +2064,11 @@
                     <select id="service" name="service" class="form-control" required>
                       <option value="" disabled selected>Select a service…</option>
                       <option value="airbnb">Airbnb / Short-term Rental Cleaning</option>
+                      <option value="turnover">Turnover Cleaning</option>
                       <option value="movein">Move-In Cleaning</option>
                       <option value="moveout">Move-Out Cleaning</option>
-                      <option value="deep">Deep Cleaning</option>
                       <option value="handyman">Basic Handyman</option>
+                      <option value="deep">Deep Cleaning</option>
                       <option value="other">Other / Not Sure</option>
                     </select>
                   </div>
@@ -2032,6 +2086,7 @@
                       <option value="Germantown">Germantown</option>
                       <option value="Hermitage">Hermitage</option>
                       <option value="Mount Juliet">Mount Juliet</option>
+                      <option value="Murfreesboro">Murfreesboro</option>
                       <option value="Downtown Nashville">Downtown Nashville</option>
                       <option value="The Gulch">The Gulch</option>
                       <option value="12 South">12 South</option>
@@ -2048,7 +2103,7 @@
                       <option value="Apartment">Apartment</option>
                       <option value="Condo">Condo</option>
                       <option value="Townhouse">Townhouse</option>
-                      <option value="Office">Office</option>
+                      <option value="Short-term rental">Short-term rental</option>
                       <option value="Other">Other</option>
                     </select>
                   </div>
@@ -2117,12 +2172,11 @@
       <div class="section-header reveal">
         <span class="section-tag">Client Reviews</span>
         <h2 class="section-title">What Our Clients Say</h2>
-        <p class="section-subtitle" style="margin:0 auto">Real feedback from homeowners and Airbnb hosts across Nashville who trust Klinner with their space.</p>
+        <p class="section-subtitle" style="margin:0 auto">Real feedback from clients in Nashville who trust Klinner with their rental or property.</p>
       </div>
 
       <div class="testimonials-grid">
         <div class="testimonial-card reveal delay-1">
-          <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
           <p class="testimonial-text">"I requested a deep clean service and everything turned out spotless. The team was professional, detailed, and exceeded my expectations. The house looked fresh, clean, and well taken care of. I'm very happy with the service and would definitely recommend them."</p>
           <div class="testimonial-author">
             <div class="author-avatar">CG</div>
@@ -2137,7 +2191,6 @@
         </div>
 
         <div class="testimonial-card reveal delay-2">
-          <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
           <p class="testimonial-text">"Amazing detailed work! Decided to try them out after the group I was working with for the airbnbs was not working. Happy to have made the switch — this team is communicative and does a great job."</p>
           <div class="testimonial-author">
             <div class="author-avatar">JA</div>
@@ -2152,7 +2205,6 @@
         </div>
 
         <div class="testimonial-card reveal delay-3">
-          <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
           <p class="testimonial-text">"I highly recommend this service! They did an amazing job and I'm very happy with the results."</p>
           <div class="testimonial-author">
             <div class="author-avatar">AR</div>
@@ -2167,7 +2219,6 @@
         </div>
 
         <div class="testimonial-card reveal delay-4">
-          <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
           <p class="testimonial-text">"Thank you for the great work — you were very responsible and respectful. My property looks different, thanks!"</p>
           <div class="testimonial-author">
             <div class="author-avatar">LS</div>
@@ -2205,7 +2256,7 @@
           <div class="review-trust-icon">
             <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
           </div>
-          Satisfaction Guaranteed
+          Hosts &amp; Property Managers
         </div>
         <div class="review-trust-item">
           <div class="review-trust-icon">
@@ -2256,7 +2307,7 @@
           <div class="logo-svg-wrap">
             <picture>
               <source srcset="klinner-logo.webp" type="image/webp">
-              <img src="klinner-logo.png" alt="Klinner Cleaning & Maintenance" class="logo-img" style="height:72px;width:72px;">
+              <img width="512" height="512" src="klinner-logo.png" alt="Klinner Cleaning & Maintenance" class="logo-img" style="height:72px;width:72px;">
             </picture>
           </div>
           <p class="footer-tagline">Nashville's trusted cleaning and maintenance team — professional, reliable, and detail-obsessed since day one.</p>
@@ -2278,6 +2329,7 @@
             <li><a href="#services">Services</a></li>
             <li><a href="#features">About Us</a></li>
             <li><a href="/our-work.html">Our Work &amp; Pricing</a></li>
+            <li><a href="/blog/">Host Cleaning Blog</a></li>
             <li><a href="#testimonials">Reviews</a></li>
             <li><a href="#quote">Get a Quote</a></li>
           </ul>
@@ -2287,11 +2339,12 @@
         <div>
           <div class="footer-col-title">Services</div>
           <ul class="footer-links">
-            <li><a href="airbnb-cleaning.html">Airbnb Cleaning</a></li>
-            <li><a href="move-in-cleaning.html">Move-In Cleaning</a></li>
-            <li><a href="move-out-cleaning.html">Move-Out Cleaning</a></li>
-            <li><a href="deep-cleaning.html">Deep Cleaning</a></li>
-            <li><a href="handyman-services.html">Basic Handyman</a></li>
+            <li><a href="airbnb-cleaning.html">Airbnb turnover cleaning in Nashville</a></li>
+            <li><a href="airbnb-cleaning.html#turnovers">Turnover cleaning for hosts</a></li>
+            <li><a href="move-in-cleaning.html">Move-in cleaning in Nashville</a></li>
+            <li><a href="move-out-cleaning.html">Move-out cleaning in Nashville</a></li>
+            <li><a href="handyman-services.html">Basic handyman services in Nashville</a></li>
+            <li><a href="deep-cleaning.html">Deep cleaning for Nashville rentals</a></li>
           </ul>
         </div>
 
@@ -2300,8 +2353,12 @@
           <div class="footer-col-title">Contact</div>
           <div class="footer-contact-items">
             <div class="footer-contact-item">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.81.3 1.6.54 2.36a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.76.24 1.55.41 2.36.54A2 2 0 0122 16.92z"/></svg>
+              <a href="tel:+16153798839" style="color:rgba(255,255,255,.86)">+1-615-379-8839</a>
+            </div>
+            <div class="footer-contact-item">
               <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              <a href="mailto:info@klinnercleaning.com" style="color:rgba(255,255,255,.6);transition:color .3s">info@klinnercleaning.com</a>
+              <a href="mailto:info@klinnercleaning.com" style="color:rgba(255,255,255,.86);transition:color .3s">info@klinnercleaning.com</a>
             </div>
             <div class="footer-contact-item">
               <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
