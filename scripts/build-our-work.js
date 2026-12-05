@@ -12,6 +12,7 @@
 const fs = require('fs');
 const path = require('path');
 const { loadPricing, validatePricing, startingPrice } = require('./pricing');
+const serviceAreas = require('../data/service-areas.json');
 
 const SITE = 'https://klinnercleaning.com';
 const PAGE = path.join(__dirname, '..', 'our-work.html');
@@ -80,11 +81,15 @@ function renderSummary(data) {
 }
 
 function renderJsonLd(data) {
+  const areaServed = serviceAreas.map(area => {
+    const region = area === 'The Gulch' || area === '12 South' ? 'Nashville, TN' : 'TN';
+    return `${area}, ${region}`;
+  });
   const offers = Object.entries(data.services).map(([slug, service]) => {
     const low = lowestRow(service);
     const offer = {
       '@type': 'Offer',
-      itemOffered: { '@type': 'Service', name: service.name, url: `${SITE}/${service.pagePath}`, areaServed: 'Nashville, TN' }
+      itemOffered: { '@type': 'Service', name: service.name, url: `${SITE}/${service.pagePath}`, areaServed }
     };
     if (low) {
       offer.priceSpecification = {
@@ -105,7 +110,7 @@ function renderJsonLd(data) {
     telephone: '+1-615-379-8839',
     email: 'info@klinnercleaning.com',
     address: { '@type': 'PostalAddress', addressLocality: 'Nashville', addressRegion: 'TN', postalCode: '37201', addressCountry: 'US' },
-    areaServed: { '@type': 'City', name: 'Nashville', containedInPlace: { '@type': 'State', name: 'Tennessee' } },
+    areaServed,
     hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Cleaning services and starting prices', itemListElement: offers },
     mainEntityOfPage: `${SITE}/our-work.html`
   };
