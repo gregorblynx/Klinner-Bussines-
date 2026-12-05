@@ -4,13 +4,64 @@
   "outputDirectory": ".",
   "redirects": [
     {
-      "source": "/recurring-cleaning.html",
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.klinnercleaning.com" }],
+      "destination": "https://klinnercleaning.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
       "destination": "/",
       "permanent": true
     },
     {
-      "source": "/recurring-cleaning",
-      "destination": "/",
+      "source": "/airbnb-cleaning",
+      "destination": "/airbnb-cleaning.html",
+      "permanent": true
+    },
+    {
+      "source": "/airbnb-cleaning/",
+      "destination": "/airbnb-cleaning.html",
+      "permanent": true
+    },
+    {
+      "source": "/move-in-cleaning",
+      "destination": "/move-in-cleaning.html",
+      "permanent": true
+    },
+    {
+      "source": "/move-in-cleaning/",
+      "destination": "/move-in-cleaning.html",
+      "permanent": true
+    },
+    {
+      "source": "/move-out-cleaning",
+      "destination": "/move-out-cleaning.html",
+      "permanent": true
+    },
+    {
+      "source": "/move-out-cleaning/",
+      "destination": "/move-out-cleaning.html",
+      "permanent": true
+    },
+    {
+      "source": "/deep-cleaning",
+      "destination": "/deep-cleaning.html",
+      "permanent": true
+    },
+    {
+      "source": "/deep-cleaning/",
+      "destination": "/deep-cleaning.html",
+      "permanent": true
+    },
+    {
+      "source": "/handyman-services",
+      "destination": "/handyman-services.html",
+      "permanent": true
+    },
+    {
+      "source": "/handyman-services/",
+      "destination": "/handyman-services.html",
       "permanent": true
     },
     {
@@ -22,55 +73,99 @@
       "source": "/our-work/",
       "destination": "/our-work.html",
       "permanent": true
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html",
+      "permanent": true
+    },
+    {
+      "source": "/privacy/",
+      "destination": "/privacy.html",
+      "permanent": true
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms.html",
+      "permanent": true
+    },
+    {
+      "source": "/terms/",
+      "destination": "/terms.html",
+      "permanent": true
+    },
+    {
+      "source": "/:file.html/",
+      "destination": "/:file.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/blog/:slug/",
+      "permanent": true
     }
+  ],
+  "rewrites": [
+    { "source": "/recurring-cleaning", "destination": "/api/gone" },
+    { "source": "/recurring-cleaning/", "destination": "/api/gone" },
+    { "source": "/recurring-cleaning.html", "destination": "/api/gone" },
+    { "source": "/recurring-cleaning.html/", "destination": "/api/gone" }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "SAMEORIGIN"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "strict-origin-when-cross-origin"
-        },
-        {
-          "key": "Permissions-Policy",
-          "value": "camera=(), microphone=(), geolocation=()"
-        }
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
       ]
     },
     {
       "source": "/(.*)\\.(webp|jpg|jpeg|png)",
       "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=86400"
-        }
+        { "key": "Cache-Control", "value": "public, max-age=86400" }
+      ]
+    },
+    {
+      "source": "/404.html",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex" }
       ]
     },
     {
       "source": "/q/:path*",
       "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
       ]
     },
     {
       "source": "/q/(.*)",
       "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
+      ]
+    },
+    {
+      "source": "/p/:path*",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/portfolio-price/:path*",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/auditoria-seo-klinnercleaning.html",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
       ]
     }
   ]

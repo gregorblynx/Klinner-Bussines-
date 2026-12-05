@@ -102,10 +102,10 @@ function renderJsonLd(data) {
     return offer;
   });
   const ld = {
-    '@context': 'https://schema.org',
-    '@type': 'HouseCleaningService',
+    '@type': ['CleaningService', 'LocalBusiness'],
+    '@id': `${SITE}/#business`,
     name: 'Klinner Cleaning & Maintenance',
-    url: SITE,
+    url: `${SITE}/`,
     image: `${SITE}/klinner-logo.png`,
     telephone: '+1-615-379-8839',
     email: 'info@klinnercleaning.com',
@@ -114,7 +114,25 @@ function renderJsonLd(data) {
     hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Cleaning services and starting prices', itemListElement: offers },
     mainEntityOfPage: `${SITE}/our-work.html`
   };
-  return '<script type="application/ld+json">\n' + JSON.stringify(ld, null, 2) + '\n</script>';
+  const turnover = {
+    '@type': 'Service',
+    name: 'Turnover Cleaning',
+    serviceType: 'Turnover cleaning',
+    url: `${SITE}/airbnb-cleaning.html#turnovers`,
+    provider: { '@id': `${SITE}/#business` },
+    areaServed,
+    description: 'Turnover cleaning for Nashville hosts and property managers.'
+  };
+  const breadcrumb = {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'Nashville Rental Cleaning Prices', item: `${SITE}/our-work.html` }
+    ]
+  };
+  const business = { '@context': 'https://schema.org', ...ld, areaServed };
+  const extras = { '@context': 'https://schema.org', '@graph': [turnover, breadcrumb] };
+  return '<script type="application/ld+json">\n' + JSON.stringify(business, null, 2) + '\n</script>\n<script type="application/ld+json">\n' + JSON.stringify(extras, null, 2) + '\n</script>';
 }
 
 function replaceBlock(html, name, content) {

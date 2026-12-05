@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="See starting prices for Airbnb turnovers, deep cleaning and move-in and move-out cleaning across the Nashville metro area.">
-  <title>Our Work &amp; Cleaning Prices in Nashville | Klinner Cleaning</title>
+  <meta name="description" content="Starting prices for Airbnb turnover, move-in/move-out, deep cleaning, and basic handyman in the Nashville metro area.">
+  <title>Nashville Rental Cleaning Prices | Klinner</title>
   <link rel="icon" type="image/png" href="favicon Klinner.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
@@ -17,13 +17,13 @@
   <meta name="robots" content="index, follow">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Klinner Cleaning &amp; Maintenance">
-  <meta property="og:title" content="Our Work &amp; Cleaning Prices in Nashville | Klinner Cleaning">
-  <meta property="og:description" content="See starting prices for Airbnb turnovers, deep cleaning and move-in and move-out cleaning across the Nashville metro area.">
+  <meta property="og:title" content="Nashville Rental Cleaning Prices | Klinner">
+  <meta property="og:description" content="Starting prices for Airbnb turnover, move-in/move-out, deep cleaning, and basic handyman in the Nashville metro area.">
   <meta property="og:url" content="https://klinnercleaning.com/our-work.html">
   <meta property="og:image" content="https://klinnercleaning.com/gallery-kitchen.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Our Work &amp; Cleaning Prices in Nashville | Klinner Cleaning">
-  <meta name="twitter:description" content="See starting prices for Airbnb turnovers, deep cleaning and move-in and move-out cleaning across the Nashville metro area.">
+  <meta name="twitter:title" content="Nashville Rental Cleaning Prices | Klinner">
+  <meta name="twitter:description" content="Starting prices for Airbnb turnover, move-in/move-out, deep cleaning, and basic handyman in the Nashville metro area.">
   <meta name="twitter:image" content="https://klinnercleaning.com/gallery-kitchen.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,9 +35,13 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "HouseCleaningService",
+  "@type": [
+    "CleaningService",
+    "LocalBusiness"
+  ],
+  "@id": "https://klinnercleaning.com/#business",
   "name": "Klinner Cleaning & Maintenance",
-  "url": "https://klinnercleaning.com",
+  "url": "https://klinnercleaning.com/",
   "image": "https://klinnercleaning.com/klinner-logo.png",
   "telephone": "+1-615-379-8839",
   "email": "info@klinnercleaning.com",
@@ -106,42 +110,6 @@
         "priceSpecification": {
           "@type": "PriceSpecification",
           "minPrice": 85,
-          "priceCurrency": "USD",
-          "description": "Starting price. Final price depends on size, condition and add-ons."
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Deep Cleaning",
-          "url": "https://klinnercleaning.com/deep-cleaning.html",
-          "areaServed": [
-            "Nashville, TN",
-            "Downtown Nashville, TN",
-            "The Gulch, Nashville, TN",
-            "12 South, Nashville, TN",
-            "Green Hills, TN",
-            "Belle Meade, TN",
-            "West Meade, TN",
-            "Forest Hills, TN",
-            "Germantown, TN",
-            "Hermitage, TN",
-            "Brentwood, TN",
-            "Franklin, TN",
-            "Nolensville, TN",
-            "Mt. Juliet, TN",
-            "Lebanon, TN",
-            "Hendersonville, TN",
-            "Gallatin, TN",
-            "La Vergne, TN",
-            "Smyrna, TN",
-            "Murfreesboro, TN"
-          ]
-        },
-        "priceSpecification": {
-          "@type": "PriceSpecification",
-          "minPrice": 249,
           "priceCurrency": "USD",
           "description": "Starting price. Final price depends on size, condition and add-ons."
         }
@@ -253,10 +221,102 @@
           "priceCurrency": "USD",
           "description": "Starting price. Includes the first hour. $75 per additional hour. Materials billed separately. Final price depends on size, condition and add-ons."
         }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Deep Cleaning",
+          "url": "https://klinnercleaning.com/deep-cleaning.html",
+          "areaServed": [
+            "Nashville, TN",
+            "Downtown Nashville, TN",
+            "The Gulch, Nashville, TN",
+            "12 South, Nashville, TN",
+            "Green Hills, TN",
+            "Belle Meade, TN",
+            "West Meade, TN",
+            "Forest Hills, TN",
+            "Germantown, TN",
+            "Hermitage, TN",
+            "Brentwood, TN",
+            "Franklin, TN",
+            "Nolensville, TN",
+            "Mt. Juliet, TN",
+            "Lebanon, TN",
+            "Hendersonville, TN",
+            "Gallatin, TN",
+            "La Vergne, TN",
+            "Smyrna, TN",
+            "Murfreesboro, TN"
+          ]
+        },
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "minPrice": 249,
+          "priceCurrency": "USD",
+          "description": "Starting price. Final price depends on size, condition and add-ons."
+        }
       }
     ]
   },
   "mainEntityOfPage": "https://klinnercleaning.com/our-work.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "Turnover Cleaning",
+      "serviceType": "Turnover cleaning",
+      "url": "https://klinnercleaning.com/airbnb-cleaning.html#turnovers",
+      "provider": {
+        "@id": "https://klinnercleaning.com/#business"
+      },
+      "areaServed": [
+        "Nashville, TN",
+        "Downtown Nashville, TN",
+        "The Gulch, Nashville, TN",
+        "12 South, Nashville, TN",
+        "Green Hills, TN",
+        "Belle Meade, TN",
+        "West Meade, TN",
+        "Forest Hills, TN",
+        "Germantown, TN",
+        "Hermitage, TN",
+        "Brentwood, TN",
+        "Franklin, TN",
+        "Nolensville, TN",
+        "Mt. Juliet, TN",
+        "Lebanon, TN",
+        "Hendersonville, TN",
+        "Gallatin, TN",
+        "La Vergne, TN",
+        "Smyrna, TN",
+        "Murfreesboro, TN"
+      ],
+      "description": "Turnover cleaning for Nashville hosts and property managers."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://klinnercleaning.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Nashville Rental Cleaning Prices",
+          "item": "https://klinnercleaning.com/our-work.html"
+        }
+      ]
+    }
+  ]
 }
 </script>
 <!--JSONLD:END-->
@@ -267,13 +327,13 @@
   <script src="/whatsapp-cta.js" defer></script>
 </head>
 <body>
-  <nav class="site-nav"><div class="container nav-inner"><a href="index.html" class="nav-logo"><picture><source srcset="klinner-logo.webp" type="image/webp"><img src="klinner-logo.png" class="logo-img" alt="Klinner Cleaning & Maintenance"></picture><span><span class="logo-brand">Klinner<span>.</span></span><span class="logo-sub">Cleaning & Maintenance</span></span></a><ul class="nav-links"><li><a href="/#services">Services</a></li><li><a href="/#features">About</a></li><li><a href="/our-work.html" aria-current="page">Our Work &amp; Pricing</a></li><li><a href="/blog/">Blog</a></li><li><a href="/#quote">Quote</a></li><li><a href="/#contact-section">Contact</a></li></ul><div class="nav-actions"><a href="/#quote" class="btn btn-primary">Get Quote</a></div><button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button></div><div class="mobile-menu" id="mobileMenu"><a href="/#services">Services</a><a href="/#features">About</a><a href="/our-work.html" aria-current="page">Our Work &amp; Pricing</a><a href="/blog/">Blog</a><a href="/#quote">Quote</a><a href="/#contact-section">Contact</a><div class="mobile-cta"><a href="/#quote" class="btn btn-primary">Get Quote</a></div></div></nav>
-  <header class="hero work-hero"><picture><source srcset="gallery-kitchen.webp?v=20260709" type="image/webp"><img src="gallery-kitchen.jpg?v=20260709" class="hero-img" width="1200" height="800" alt="Kitchen after a deep cleaning by Klinner Cleaning &amp; Maintenance in Nashville"></picture>
+  <nav class="site-nav"><div class="container nav-inner"><a href="index.html" class="nav-logo"><picture><source srcset="klinner-logo.webp" type="image/webp"><img width="512" height="512" src="klinner-logo.png" class="logo-img" alt="Klinner Cleaning & Maintenance"></picture><span><span class="logo-brand">Klinner<span>.</span></span><span class="logo-sub">Cleaning & Maintenance</span></span></a><ul class="nav-links"><li class="has-sub"><a href="/#services" aria-haspopup="true">Services</a><ul class="sub-links"><li><a href="airbnb-cleaning.html">Airbnb &amp; Short-Term Rentals</a></li><li><a href="airbnb-cleaning.html#turnovers">Turnovers</a></li><li><a href="move-in-cleaning.html">Move-In Cleaning</a></li><li><a href="move-out-cleaning.html">Move-Out Cleaning</a></li><li><a href="handyman-services.html">Basic Handyman</a></li><li><a href="deep-cleaning.html">Rental Deep Cleaning</a></li></ul></li><li><a href="/#features">About</a></li><li><a href="/our-work.html" aria-current="page">Our Work &amp; Pricing</a></li><li><a href="/blog/">Blog</a></li><li><a href="/#quote">Quote</a></li><li><a href="/#contact-section">Contact</a></li></ul><div class="nav-actions"><a href="/#quote" class="btn btn-primary">Get Quote</a></div><button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button></div><div class="mobile-menu" id="mobileMenu"><a href="airbnb-cleaning.html">Airbnb &amp; Short-Term Rentals</a><a href="airbnb-cleaning.html#turnovers">Turnovers</a><a href="move-in-cleaning.html">Move-In Cleaning</a><a href="move-out-cleaning.html">Move-Out Cleaning</a><a href="handyman-services.html">Basic Handyman</a><a href="deep-cleaning.html">Rental Deep Cleaning</a><a href="/#features">About</a><a href="/our-work.html" aria-current="page">Our Work &amp; Pricing</a><a href="/blog/">Blog</a><a href="/#quote">Quote</a><a href="/#contact-section">Contact</a><div class="mobile-cta"><a href="/#quote" class="btn btn-primary">Get Quote</a></div></div></nav>
+  <header class="hero work-hero"><picture><source srcset="gallery-kitchen.webp?v=20260709" type="image/webp"><img src="gallery-kitchen.jpg?v=20260709" class="hero-img" width="1200" height="800" fetchpriority="high" alt="Kitchen after a deep cleaning by Klinner Cleaning &amp; Maintenance in Nashville"></picture>
     <div class="container hero-content">
       <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Our Work &amp; Pricing</span></div>
       <span class="eyebrow">Our Work &amp; Pricing</span>
-      <h1>Our Work &amp; Cleaning Prices in Nashville</h1>
-      <p class="hero-copy">See what our most requested cleaning services in Nashville start at. Every home is different, so we confirm your final price with a free quote.</p>
+      <h1>Nashville Rental Cleaning Prices</h1>
+      <p class="hero-copy">See what Airbnb turnover, move-in/move-out, deep cleaning, and basic handyman start at in Nashville. Every rental is different, so we confirm the final price with a free quote.</p>
       <div class="hero-ctas"><a href="/#quote" class="btn btn-primary">Get a Free Quote</a><a href="#pricing" class="btn btn-outline">See Starting Prices</a></div>
     </div>
   </header>
@@ -282,15 +342,15 @@
     <section id="pricing" class="work-section">
       <div class="container">
         <span class="section-tag">Starting Prices</span>
-        <h2 class="section-title">House cleaning in Nashville: what our services start at</h2>
-        <p class="section-copy">Looking for cleaning in Nashville with clear starting prices? Here is what our most requested services start at. Final price depends on size, condition and add-ons. Request a free quote and we will confirm yours.</p>
+        <h2 class="section-title">What Nashville rental services start at</h2>
+        <p class="section-copy">Here is what Airbnb turnover, move-in/move-out, basic handyman, and deep cleaning start at. Final price depends on size, condition, and add-ons. Request a free quote and we will confirm yours.</p>
         <!--PRICE-SUMMARY:START-->
 <div class="price-summary">
   <a class="price-summary-card" href="#airbnb-cleaning"><h3>Airbnb Cleaning</h3><p class="price-from"><span class="price-label">Starting at</span> <strong class="price-amount">$85</strong></p><span class="more">See details</span></a>
-  <a class="price-summary-card" href="#deep-cleaning"><h3>Deep Cleaning</h3><p class="price-from"><span class="price-label">Starting at</span> <strong class="price-amount">$249</strong></p><span class="more">See details</span></a>
   <a class="price-summary-card" href="#move-in-cleaning"><h3>Move-In Cleaning</h3><p class="price-from"><span class="price-label">Starting at</span> <strong class="price-amount">$149</strong></p><span class="more">See details</span></a>
   <a class="price-summary-card" href="#move-out-cleaning"><h3>Move-Out Cleaning</h3><p class="price-from"><span class="price-label">Starting at</span> <strong class="price-amount">$149</strong></p><span class="more">See details</span></a>
   <a class="price-summary-card" href="#handyman-services"><h3>Basic Handyman</h3><p class="price-from"><span class="price-label">Starting at</span> <strong class="price-amount">$125</strong></p><span class="more">See details</span></a>
+  <a class="price-summary-card" href="#deep-cleaning"><h3>Deep Cleaning</h3><p class="price-from"><span class="price-label">Starting at</span> <strong class="price-amount">$249</strong></p><span class="more">See details</span></a>
 </div>
 <!--PRICE-SUMMARY:END-->
       </div>
@@ -318,10 +378,10 @@
     <section id="deep-cleaning" class="work-section">
       <div class="container service-block">
         <div>
-          <span class="section-tag">Detailed Home Reset</span>
+          <span class="section-tag">Detailed Rental Reset</span>
           <h2 class="section-title">Deep cleaning in Nashville</h2>
           <p class="section-copy">Deep cleaning in Nashville goes beyond the weekly basics. We focus on the buildup and details that regular cleaning tends to miss: baseboards and trim, kitchen counters and appliance exteriors, scrubbed showers and tubs, vanities, mirrors and high-touch surfaces.</p>
-          <p class="section-copy">It is a good fit before an event, after a busy season, or as a fresh start for your home. The starting price is for a 2 bedroom, 2 bathroom home and goes up as the home gets bigger. For house cleaning in Nashville, tell us about the size and condition of your home and we will send a free quote.</p>
+          <p class="section-copy">It is a good fit after a busy guest season or before a rental changes hands. The starting price is for a 2 bedroom, 2 bathroom rental and goes up as the property gets bigger. Tell us the size and condition and we will send a free quote.</p>
           <a class="text-link" href="deep-cleaning.html">Learn more about deep cleaning</a>
         </div>
         <!--PRICE:deep-cleaning:START-->
@@ -359,7 +419,7 @@
         <div>
           <span class="section-tag">Moving Day Ready</span>
           <h2 class="section-title">Move-out cleaning in Nashville</h2>
-          <p class="section-copy">Move-out cleaning in Nashville helps you leave a rental or home ready for the next chapter. Our team dusts reachable surfaces and fixtures, wipes baseboards and visible trim, cleans cabinet fronts and reachable shelves, cleans sinks, counters and appliance exteriors, sanitizes toilets, tubs, showers and vanities, and vacuums and mops the floors.</p>
+          <p class="section-copy">Move-out cleaning in Nashville leaves a rental ready for inspection or the next resident. The team dusts reachable surfaces and fixtures, wipes baseboards and visible trim, cleans cabinet fronts and reachable shelves, cleans sinks, counters and appliance exteriors, sanitizes toilets, tubs, showers and vanities, and vacuums and mops the floors.</p>
           <p class="section-copy">Planning a move across Nashville? Share the size of the place and your timeline, and we will confirm your price with a free quote.</p>
           <a class="text-link" href="move-out-cleaning.html">Learn more about move-out cleaning</a>
         </div>
@@ -376,9 +436,9 @@
     <section id="handyman-services" class="work-section">
       <div class="container service-block">
         <div>
-          <span class="section-tag">Small Jobs</span>
+          <span class="section-tag">Core Service</span>
           <h2 class="section-title">Basic Handyman in Nashville</h2>
-          <p class="section-copy">Our Basic Handyman service covers small jobs around the home, such as caulking, fixture replacements and simple installs, minor wall touch-ups and light touch-up painting. Tell us what you need done and we will confirm whether it fits our Basic Handyman service.</p>
+          <p class="section-copy">Basic Handyman covers small jobs on a rental, such as caulking, fixture replacements and simple installs, minor wall touch-ups and light touch-up painting. Tell us what you need done and we will confirm whether it fits our Basic Handyman service.</p>
           <a class="text-link" href="handyman-services.html">Learn more about Basic Handyman</a>
         </div>
         <!--PRICE:handyman-services:START-->
@@ -395,7 +455,7 @@
     <section id="finished-work" class="work-section section-soft">
       <div class="container">
         <span class="section-tag">Finished Work</span>
-        <h2 class="section-title">Cleaning results from Nashville homes and rentals</h2>
+        <h2 class="section-title">Cleaning results from Nashville rentals</h2>
         <p class="section-copy">Real photos from Klinner jobs: guest-ready rentals, deep-cleaned bathrooms and kitchens ready for move-in.</p>
         <div class="work-grid">
           <figure class="work-photo"><img src="/images/work/work-01.webp" width="600" height="800" loading="lazy" decoding="async" alt="Living room reset for guests at a Nashville short-term rental"><figcaption>Living room</figcaption></figure>
@@ -423,7 +483,7 @@
     </section>
   </main>
 
-  <footer class="footer"><div class="container"><div class="footer-grid"><div><picture><source srcset="klinner-logo.webp" type="image/webp"><img src="klinner-logo.png" class="logo-img" alt="Klinner Cleaning & Maintenance"></picture><p>Nashville's trusted cleaning and maintenance team.</p><p style="margin-top:8px;font-size:.85rem;display:flex;align-items:center;gap:8px"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>Licensed &amp; Insured — $1M General Liability</p></div><div><div class="footer-title">Quick Links</div><ul class="footer-links"><li><a href="/#services">Services</a></li><li><a href="/#features">About Us</a></li><li><a href="/our-work.html">Our Work &amp; Pricing</a></li><li><a href="/#quote">Get a Quote</a></li></ul></div><div><div class="footer-title">Services</div><ul class="footer-links"><li><a href="airbnb-cleaning.html">Airbnb Cleaning</a></li><li><a href="move-in-cleaning.html">Move-In Cleaning</a></li><li><a href="move-out-cleaning.html">Move-Out Cleaning</a></li><li><a href="deep-cleaning.html">Deep Cleaning</a></li><li><a href="handyman-services.html">Basic Handyman</a></li></ul></div><div><div class="footer-title">Contact</div><ul class="footer-links"><li><a href="mailto:info@klinnercleaning.com">info@klinnercleaning.com</a></li><li><span>Nashville, TN &amp; Metro Area</span></li></ul></div></div><div class="footer-bottom"><p>&copy; 2026 Klinner Cleaning & Maintenance. All rights reserved.</p><div class="footer-legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></div></div></div></footer>
+  <footer class="footer"><div class="container"><div class="footer-grid"><div><picture><source srcset="klinner-logo.webp" type="image/webp"><img width="512" height="512" src="klinner-logo.png" class="logo-img" alt="Klinner Cleaning & Maintenance"></picture><p>Nashville's trusted cleaning and maintenance team.</p><p style="margin-top:8px;font-size:.85rem;display:flex;align-items:center;gap:8px"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>Licensed &amp; Insured — $1M General Liability</p></div><div><div class="footer-title">Quick Links</div><ul class="footer-links"><li><a href="/#services">Services</a></li><li><a href="/#features">About Us</a></li><li><a href="/our-work.html">Our Work &amp; Pricing</a></li><li><a href="/blog/">Blog</a></li><li><a href="/#quote">Get a Quote</a></li></ul></div><div><div class="footer-title">Services</div><ul class="footer-links"><li><a href="airbnb-cleaning.html">Airbnb turnover cleaning in Nashville</a></li><li><a href="airbnb-cleaning.html#turnovers">Turnover cleaning for hosts</a></li><li><a href="move-in-cleaning.html">Move-in cleaning in Nashville</a></li><li><a href="move-out-cleaning.html">Move-out cleaning in Nashville</a></li><li><a href="handyman-services.html">Basic handyman services in Nashville</a></li><li><a href="deep-cleaning.html">Deep cleaning for Nashville rentals</a></li><li><a href="/blog/">Nashville host cleaning guides</a></li></ul></div><div><div class="footer-title">Contact</div><ul class="footer-links"><li><a href="tel:+16153798839">+1-615-379-8839</a></li><li><a href="mailto:info@klinnercleaning.com">info@klinnercleaning.com</a></li><li><span>Nashville, TN</span></li></ul></div></div><div class="footer-bottom"><p>&copy; 2026 Klinner Cleaning & Maintenance. All rights reserved.</p><div class="footer-legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></div></div></div></footer>
 
   <script src="nav-menu.js" defer></script>
 </body>

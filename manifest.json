@@ -1,7 +1,7 @@
 {
   "name": "Klinner Cleaning & Maintenance",
   "short_name": "Klinner",
-  "description": "Professional home cleaning in Nashville, TN. Get your free quote in seconds.",
+  "description": "Airbnb turnover, move-in/move-out, and basic handyman in Nashville, TN.",
   "start_url": "/?utm_source=pwa#quote",
   "scope": "/",
   "display": "standalone",
