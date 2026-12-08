@@ -40,6 +40,16 @@
       "publicationDate": "2026-12-04",
       "pullRequestStatus": "pending-review",
       "source": "approved-draft"
+    },
+    {
+      "title": "Deep Cleaning vs. Turnover Cleaning for Nashville Short-Term Rentals",
+      "slug": "airbnb-deep-cleaning-nashville-short-term-rentals",
+      "primaryKeyword": "Airbnb deep cleaning Nashville",
+      "searchIntent": "Help Nashville Airbnb hosts and property managers tell turnover cleaning from deep cleaning and plan a post-holiday deep clean",
+      "category": "local-commercial",
+      "publicationDate": "2026-12-08",
+      "pullRequestStatus": "published",
+      "source": "approved-draft"
     }
   ]
 }
