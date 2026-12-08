@@ -117,7 +117,10 @@ test('sitemap lists only live canonical URLs and robots.txt points at it', () =>
     const meta = pageMeta(html);
     assert.equal(meta.canonical, loc, locToFile(loc));
     assert.equal(/noindex/i.test(meta.robots), false, loc);
-    assert.match(read('sitemap.xml'), new RegExp(`<loc>${loc.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</loc>\\s*<lastmod>2026-12-05</lastmod>`));
+    const lastmod = loc === `${SITE}/blog/` || loc === `${SITE}/blog/airbnb-deep-cleaning-nashville-short-term-rentals/`
+      ? '2026-12-08'
+      : '2026-12-05';
+    assert.match(read('sitemap.xml'), new RegExp(`<loc>${loc.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</loc>\\s*<lastmod>${lastmod}</lastmod>`));
   }
 });
 
