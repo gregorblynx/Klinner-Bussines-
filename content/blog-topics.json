@@ -70,6 +70,20 @@
       "slug": "airbnb-deep-cleaning-nashville-short-term-rentals",
       "status": "published",
       "createdAt": "2026-12-08"
+    },
+    {
+      "articleTitle": "Winter Maintenance Between Guests: A Nashville Airbnb Host's Guide",
+      "primaryKeyword": "winter Airbnb maintenance Nashville",
+      "searchIntent": "Practical winter maintenance checks Nashville Airbnb hosts and property managers can do between guests",
+      "relatedService": "Basic Handyman",
+      "targetAudience": "Nashville Airbnb hosts and property managers doing winter turnovers",
+      "seoValue": "This topic covers winter maintenance checks between guests for Nashville short-term rentals, separate from the everyday turnover checklist, the holiday turnover guide, and the deep-cleaning guide.",
+      "estimatedDifficulty": "Medium",
+      "priority": "High",
+      "category": "local-commercial",
+      "slug": "winter-airbnb-maintenance-between-guests-nashville",
+      "status": "published",
+      "createdAt": "2026-12-11"
     }
   ]
 }
