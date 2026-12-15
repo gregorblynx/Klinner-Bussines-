@@ -84,6 +84,20 @@
       "slug": "winter-airbnb-maintenance-between-guests-nashville",
       "status": "published",
       "createdAt": "2026-12-11"
+    },
+    {
+      "articleTitle": "Cleanliness and Guest Reviews: A Guide for Nashville Airbnb Hosts",
+      "primaryKeyword": "Airbnb cleanliness reviews Nashville",
+      "searchIntent": "Help Nashville Airbnb hosts and property managers protect cleanliness ratings with the details guests notice first and the turnover habits that keep reviews steady",
+      "relatedService": "Airbnb Cleaning",
+      "targetAudience": "Nashville Airbnb hosts and short-term rental property managers",
+      "seoValue": "This topic explains how cleanliness shows up in Airbnb ratings for Nashville short-term rentals, separate from the everyday turnover checklist, the holiday turnover guide, the deep-cleaning guide, and the winter maintenance guide.",
+      "estimatedDifficulty": "Medium",
+      "priority": "High",
+      "category": "local-commercial",
+      "slug": "airbnb-cleanliness-reviews-nashville-hosts",
+      "status": "published",
+      "createdAt": "2026-12-15"
     }
   ]
 }
