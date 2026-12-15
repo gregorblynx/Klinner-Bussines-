@@ -60,6 +60,16 @@
       "publicationDate": "2026-12-11",
       "pullRequestStatus": "published",
       "source": "approved-draft"
+    },
+    {
+      "title": "Cleanliness and Guest Reviews: A Guide for Nashville Airbnb Hosts",
+      "slug": "airbnb-cleanliness-reviews-nashville-hosts",
+      "primaryKeyword": "Airbnb cleanliness reviews Nashville",
+      "searchIntent": "Help Nashville Airbnb hosts and property managers protect cleanliness ratings with the details guests notice first and the turnover habits that keep reviews steady",
+      "category": "local-commercial",
+      "publicationDate": "2026-12-15",
+      "pullRequestStatus": "published",
+      "source": "approved-draft"
     }
   ]
 }
