@@ -55,18 +55,19 @@
     .post-content a { color: var(--teal-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
     .post-content blockquote { border-left: 4px solid var(--teal); background: var(--off-white); padding: 14px 20px; border-radius: 0 8px 8px 0; margin: 20px 0; color: var(--gray-600); }
     .post-content figure { margin: 26px 0; border-radius: 8px; overflow: hidden; box-shadow: var(--shadow); }
-    .post-content img { width: 100%; }
+    .post-content img { width: 100%; height: auto; }
     .post-content hr { border: 0; border-top: 1px solid var(--gray-200); margin: 34px 0; }
     .ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 26px 0; }
     .ba-item { position: relative; border-radius: 8px; overflow: hidden; box-shadow: var(--shadow); background: var(--gray-100); }
-    .ba-item img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+    .ba-item picture { display: block; }
+    .ba-item img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
     .ba-badge { position: absolute; top: 12px; left: 12px; padding: 5px 13px; border-radius: 100px; font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--white); }
     .ba-badge.before { background: rgba(30,41,59,.85); }
     .ba-badge.after { background: var(--teal); }
     .ba-caption { padding: 12px 14px; font-size: .88rem; color: var(--gray-600); line-height: 1.45; }
     @media (max-width: 640px) { .ba-grid { gap: 12px; } .ba-caption { font-size: .8rem; padding: 10px 10px; } }
     .post-featured { border-radius: 8px; overflow: hidden; box-shadow: var(--shadow-lg); margin: -46px auto 40px; position: relative; z-index: 3; max-width: 720px; }
-    .post-featured img { width: 100%; max-height: 420px; object-fit: cover; }
+    .post-featured img { width: 100%; height: auto; }
     .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 38px; }
     .blog-card { background: var(--white); border: 1px solid var(--gray-200); border-radius: 8px; box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; transition: .25s ease; }
     .blog-card:hover { transform: translateY(-4px); border-color: rgba(42,191,191,.45); }
