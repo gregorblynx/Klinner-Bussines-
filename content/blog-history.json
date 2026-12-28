@@ -70,6 +70,26 @@
       "publicationDate": "2026-12-15",
       "pullRequestStatus": "published",
       "source": "approved-draft"
+    },
+    {
+      "title": "Post-Painting Cleaning for Nashville Airbnb & Rental Properties",
+      "slug": "post-painting-cleaning-nashville-airbnb-rentals",
+      "primaryKeyword": "post-painting cleaning Nashville Airbnb",
+      "searchIntent": "Help Nashville Airbnb hosts and property managers clear paint dust, splatters, and odor so a freshly painted rental is guest-ready before check-in",
+      "category": "educational",
+      "publicationDate": "2026-12-28",
+      "pullRequestStatus": "published",
+      "source": "approved-draft"
+    },
+    {
+      "title": "2027 Nashville Peak Seasons and Events: A Turnover Guide for Airbnb Hosts",
+      "slug": "nashville-2027-peak-seasons-events-airbnb-hosts",
+      "primaryKeyword": "2027 Nashville events Airbnb hosts",
+      "searchIntent": "Help Nashville Airbnb hosts and property managers plan 2027 peak weekends, festivals, and turnover coverage around confirmed local events",
+      "category": "local-commercial",
+      "publicationDate": "2026-12-28",
+      "pullRequestStatus": "published",
+      "source": "approved-draft"
     }
   ]
 }

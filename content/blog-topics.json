@@ -98,6 +98,34 @@
       "slug": "airbnb-cleanliness-reviews-nashville-hosts",
       "status": "published",
       "createdAt": "2026-12-15"
+    },
+    {
+      "articleTitle": "Post-Painting Cleaning for Nashville Airbnb & Rental Properties",
+      "primaryKeyword": "post-painting cleaning Nashville Airbnb",
+      "searchIntent": "Help Nashville Airbnb hosts and property managers clear paint dust, splatters, and odor so a freshly painted rental is guest-ready before check-in",
+      "relatedService": "Deep Cleaning",
+      "targetAudience": "Nashville Airbnb hosts and short-term rental property managers preparing a freshly painted unit",
+      "seoValue": "This topic covers post-painting cleaning for Nashville short-term rentals, separate from the everyday turnover checklist, the holiday turnover guide, the deep-cleaning guide, the winter maintenance guide, and the cleanliness reviews guide.",
+      "estimatedDifficulty": "Medium",
+      "priority": "High",
+      "category": "educational",
+      "slug": "post-painting-cleaning-nashville-airbnb-rentals",
+      "status": "published",
+      "createdAt": "2026-12-28"
+    },
+    {
+      "articleTitle": "2027 Nashville Peak Seasons and Events: A Turnover Guide for Airbnb Hosts",
+      "primaryKeyword": "2027 Nashville events Airbnb hosts",
+      "searchIntent": "Help Nashville Airbnb hosts and property managers plan 2027 peak weekends, festivals, and turnover coverage around confirmed local events",
+      "relatedService": "Airbnb Cleaning",
+      "targetAudience": "Nashville Airbnb hosts and short-term rental property managers planning 2027 turnovers",
+      "seoValue": "This topic maps confirmed 2027 Nashville peak seasons and events to turnover and deep-clean timing, separate from the everyday turnover checklist, the holiday turnover guide, the deep-cleaning guide, the winter maintenance guide, and the cleanliness reviews guide.",
+      "estimatedDifficulty": "Medium",
+      "priority": "High",
+      "category": "local-commercial",
+      "slug": "nashville-2027-peak-seasons-events-airbnb-hosts",
+      "status": "published",
+      "createdAt": "2026-12-28"
     }
   ]
 }
