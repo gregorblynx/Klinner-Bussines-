@@ -104,7 +104,7 @@ test('holiday turnover guide is registered with local SEO and the approved facts
   assert.match(checklist, /holiday turnover Nashville TN guide/);
   assert.match(service, new RegExp(`href="/blog/${HOLIDAY_SLUG}/"`));
   assert.match(sitemap, new RegExp(`<loc>${url}</loc>\\s*<lastmod>2026-12-05</lastmod>`));
-  assert.match(sitemap, /<loc>https:\/\/klinnercleaning\.com\/blog\/<\/loc>\s*<lastmod>2026-12-28<\/lastmod>/);
+  assert.match(sitemap, /<loc>https:\/\/klinnercleaning\.com\/blog\/<\/loc>\s*<lastmod>2026-12-29<\/lastmod>/);
   assert.match(sitemap, /<loc>https:\/\/klinnercleaning\.com\/blog\/airbnb-cleanliness-reviews-nashville-hosts\/<\/loc>\s*<lastmod>2026-12-15<\/lastmod>/);
   assert.match(sitemap, /<loc>https:\/\/klinnercleaning\.com\/blog\/winter-airbnb-maintenance-between-guests-nashville\/<\/loc>\s*<lastmod>2026-12-11<\/lastmod>/);
   assert.match(sitemap, /<loc>https:\/\/klinnercleaning\.com\/blog\/airbnb-deep-cleaning-nashville-short-term-rentals\/<\/loc>\s*<lastmod>2026-12-08<\/lastmod>/);
@@ -246,7 +246,7 @@ test('cleanliness reviews guide is published from the approved copy', () => {
 
   assert.match(index, new RegExp(`<a class="blog-card" href="/blog/${slug}/">`));
   assert.match(sitemap, new RegExp(`<loc>${url}</loc>\\s*<lastmod>2026-12-15</lastmod>`));
-  assert.match(sitemap, /<loc>https:\/\/klinnercleaning\.com\/blog\/<\/loc>\s*<lastmod>2026-12-28<\/lastmod>/);
+  assert.match(sitemap, /<loc>https:\/\/klinnercleaning\.com\/blog\/<\/loc>\s*<lastmod>2026-12-29<\/lastmod>/);
   assert.equal(history.posts.some((item) => item.slug === slug && item.publicationDate === '2026-12-15'), true);
   assert.equal(topics.topics.some((item) => item.slug === slug && item.status === 'published'), true);
 });
@@ -364,9 +364,74 @@ test('2027 Nashville peak seasons guide is published from the approved copy', ()
   assert.match(html, /class="cta-band"/);
   assert.match(html, /class="btn btn-primary">Request Free Quote<\/a>/);
 
-  assert.match(index, new RegExp(`<div class="blog-grid">\\s*<a class="blog-card" href="/blog/${slug}/">`));
+  assert.match(index, new RegExp(`<a class="blog-card" href="/blog/${slug}/">`));
   assert.match(sitemap, new RegExp(`<loc>${url}</loc>\\s*<lastmod>2026-12-28</lastmod>`));
-  assert.match(sitemap, /<loc>https:\/\/klinnercleaning\.com\/blog\/<\/loc>\s*<lastmod>2026-12-28<\/lastmod>/);
   assert.equal(history.posts.some((item) => item.slug === slug && item.publicationDate === '2026-12-28'), true);
+  assert.equal(topics.topics.some((item) => item.slug === slug && item.status === 'published'), true);
+});
+
+test('same-day Airbnb turnovers playbook is published from the approved copy', () => {
+  const slug = 'same-day-airbnb-turnovers-nashville';
+  const markdown = fs.readFileSync(path.join(ROOT, 'content', 'blog', `${slug}.md`), 'utf8');
+  const body = markdown.replace(/^---[\s\S]*?---\s*/, '');
+  const html = fs.readFileSync(path.join(ROOT, 'blog', slug, 'index.html'), 'utf8');
+  const index = fs.readFileSync(path.join(ROOT, 'blog', 'index.html'), 'utf8');
+  const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+  const history = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'blog-history.json'), 'utf8'));
+  const topics = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'blog-topics.json'), 'utf8'));
+  const url = `https://klinnercleaning.com/blog/${slug}/`;
+  const image = `/images/blog/${slug}.jpg`;
+  const alt = 'Freshly made bed with white linens and folded towels in a Nashville short-term rental prepared by Klinner';
+
+  assert.match(markdown, /title: "Same-Day Airbnb Turnovers in Nashville: A Practical Playbook for Hosts"/);
+  assert.match(markdown, /seo_title: "Same-Day Airbnb Turnovers in Nashville: Host Playbook"/);
+  assert.match(markdown, /date: 2026-12-29/);
+  assert.match(markdown, /description: "Back-to-back checkout and check-in\? A practical same-day turnover playbook for Nashville Airbnb hosts: timing, supplies, photo reports and backup plans\."/);
+  assert.match(markdown, /schema: BlogPosting/);
+  assert.match(markdown, new RegExp(`slug: ${slug}`));
+  assert.match(markdown, new RegExp(`image: ${image.replace(/\//g, '\\/')}`));
+  assert.match(markdown, new RegExp(`image_alt: "${alt}"`));
+  assert.doesNotMatch(markdown, /^(status|suggested_photo|photos_confirmed|sources|word_count):/m);
+  assert.doesNotMatch(body, /^# /m);
+  assert.match(body, /If you host a short-term rental in Nashville/);
+  assert.match(body, /Turnover cleaning starts at \*\*\$85\*\*/);
+  assert.match(body, /handyman visits start at \*\*\$125\*\*/);
+  assert.match(body, /\]\(https:\/\/klinnercleaning\.com\/blog\/airbnb-turnover-cleaning-checklist-nashville\/\)/);
+  assert.match(body, /\]\(https:\/\/klinnercleaning\.com\/blog\/nashville-2027-peak-seasons-events-airbnb-hosts\/\)/);
+  assert.match(body, /\]\(https:\/\/klinnercleaning\.com\/blog\/winter-airbnb-maintenance-between-guests-nashville\/\)/);
+  assert.match(body, /\]\(https:\/\/klinnercleaning\.com\/portfolio-price\/\)/);
+  assert.doesNotMatch(body, /our-work\.html/);
+  assert.match(body, /\]\(https:\/\/wa\.me\/message\/IYOSBJNJC77TK1\)/);
+  assert.match(body, /\+1 615 379 8839/);
+  assert.match(body, /\]\(https:\/\/klinnercleaning\.com\/#quote\)/);
+  assert.doesNotMatch(body, /residential|homeowner|house cleaning/i);
+  assert.equal(fs.existsSync(path.join(ROOT, image.slice(1))), true);
+
+  assert.match(html, /<title>Same-Day Airbnb Turnovers in Nashville: Host Playbook<\/title>/);
+  assert.match(html, /<meta name="description" content="Back-to-back checkout and check-in\? A practical same-day turnover playbook for Nashville Airbnb hosts: timing, supplies, photo reports and backup plans\.">/);
+  assert.match(html, new RegExp(`<link rel="canonical" href="${url}">`));
+  assert.match(html, /"@type":\["BlogPosting","Article"\]/);
+  assert.match(html, /<h1>Same-Day Airbnb Turnovers in Nashville: A Practical Playbook for Hosts<\/h1>/);
+  assert.match(html, /Published December 29, 2026/);
+  assert.match(html, new RegExp(`<meta property="og:image" content="https://klinnercleaning.com${image}">`));
+  assert.match(html, new RegExp(`<meta name="twitter:image" content="https://klinnercleaning.com${image}">`));
+  assert.match(html, new RegExp(`alt="${alt}" width="1200" height="1600"`));
+  assert.match(html, /\.post-featured img \{ width: 100%; height: auto; \}/);
+  const article = html.slice(html.indexOf('<article'), html.indexOf('</article>'));
+  assert.match(article, /href="https:\/\/klinnercleaning\.com\/blog\/airbnb-turnover-cleaning-checklist-nashville\/"/);
+  assert.match(article, /href="https:\/\/klinnercleaning\.com\/blog\/nashville-2027-peak-seasons-events-airbnb-hosts\/"/);
+  assert.match(article, /href="https:\/\/klinnercleaning\.com\/blog\/winter-airbnb-maintenance-between-guests-nashville\/"/);
+  assert.match(article, /href="https:\/\/klinnercleaning\.com\/portfolio-price\/"/);
+  assert.doesNotMatch(article, /our-work\.html/);
+  assert.match(article, /href="https:\/\/wa\.me\/message\/IYOSBJNJC77TK1"/);
+  assert.match(article, /href="https:\/\/klinnercleaning\.com\/#quote"/);
+  assert.match(html, /\+1 615 379 8839/);
+  assert.match(html, /class="cta-band"/);
+  assert.match(html, /class="btn btn-primary">Request Free Quote<\/a>/);
+
+  assert.match(index, new RegExp(`<div class="blog-grid">\\s*<a class="blog-card" href="/blog/${slug}/">`));
+  assert.match(sitemap, new RegExp(`<loc>${url}</loc>\\s*<lastmod>2026-12-29</lastmod>`));
+  assert.match(sitemap, /<loc>https:\/\/klinnercleaning\.com\/blog\/<\/loc>\s*<lastmod>2026-12-29<\/lastmod>/);
+  assert.equal(history.posts.some((item) => item.slug === slug && item.publicationDate === '2026-12-29'), true);
   assert.equal(topics.topics.some((item) => item.slug === slug && item.status === 'published'), true);
 });

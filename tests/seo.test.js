@@ -118,7 +118,9 @@ test('sitemap lists only live canonical URLs and robots.txt points at it', () =>
     assert.equal(meta.canonical, loc, locToFile(loc));
     assert.equal(/noindex/i.test(meta.robots), false, loc);
     const lastmod = loc === `${SITE}/blog/`
-      || loc === `${SITE}/blog/nashville-2027-peak-seasons-events-airbnb-hosts/`
+      || loc === `${SITE}/blog/same-day-airbnb-turnovers-nashville/`
+      ? '2026-12-29'
+      : loc === `${SITE}/blog/nashville-2027-peak-seasons-events-airbnb-hosts/`
       || loc === `${SITE}/blog/post-painting-cleaning-nashville-airbnb-rentals/`
       ? '2026-12-28'
       : loc === `${SITE}/blog/airbnb-cleanliness-reviews-nashville-hosts/`
