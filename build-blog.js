@@ -543,7 +543,11 @@ function main() {
     if (slugs.has(p.meta.slug)) throw new Error(`Duplicate slug: ${p.meta.slug}`);
     slugs.add(p.meta.slug);
   }
-  posts.sort((a, b) => b.meta.date.localeCompare(a.meta.date));
+  posts.sort((a, b) => {
+    const byDate = b.meta.date.localeCompare(a.meta.date);
+    if (byDate !== 0) return byDate;
+    return Number(b.meta.index_order || 0) - Number(a.meta.index_order || 0);
+  });
 
   for (const p of posts) {
     const dir = path.join(OUT_DIR, p.meta.slug);
